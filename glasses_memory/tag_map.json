@@ -1,0 +1,95 @@
+{
+ "anchor_size_m": 0.15,
+ "object_size_m": 0.1,
+ "anchors": {
+  "0": {
+   "place_id": "desk_khang",
+   "center": [
+    4.6036,
+    0.2945,
+    0.95
+   ],
+   "yaw_deg": 153.52,
+   "measured": false
+  },
+  "1": {
+   "place_id": "desk_khang",
+   "center": [
+    4.5144,
+    0.1155,
+    0.95
+   ],
+   "yaw_deg": 153.52,
+   "measured": false
+  },
+  "2": {
+   "place_id": "desk_oliver",
+   "center": [
+    0.6346,
+    -1.5773,
+    0.95
+   ],
+   "yaw_deg": 99.64,
+   "measured": false
+  },
+  "3": {
+   "place_id": "desk_oliver",
+   "center": [
+    0.4374,
+    -1.6107,
+    0.95
+   ],
+   "yaw_deg": 99.64,
+   "measured": false
+  },
+  "4": {
+   "place_id": "desk_kang",
+   "center": [
+    4.5616,
+    2.118,
+    0.95
+   ],
+   "yaw_deg": -135.22,
+   "measured": false
+  },
+  "5": {
+   "place_id": "desk_kang",
+   "center": [
+    4.7024,
+    1.976,
+    0.95
+   ],
+   "yaw_deg": -135.22,
+   "measured": false
+  },
+  "6": {
+   "place_id": "desk_joseph",
+   "center": [
+    1.92,
+    2.416,
+    0.95
+   ],
+   "yaw_deg": 109.9,
+   "measured": false
+  },
+  "7": {
+   "place_id": "desk_joseph",
+   "center": [
+    1.732,
+    2.348,
+    0.95
+   ],
+   "yaw_deg": 109.9,
+   "measured": false
+  }
+ },
+ "objects": {
+  "10": "demo_book",
+  "11": "demo_box",
+  "12": "demo_binder",
+  "13": "demo_tumbler",
+  "14": "demo_notebook",
+  "15": "demo_case"
+ },
+ "note": "Anchor centers are placeholders at each desk target until measured in the lab."
+}

@@ -1,0 +1,208 @@
+"""Turn glasses frames into scene-graph observations.
+
+The writer never changes ``memory_unmerge``; it only calls its public methods
+(``add_observation``, ``move_object``, ``place_containing``, ``save``).
+
+Desk decision for an object seen in a frame:
+  1. If anchor tags of a desk are in the same frame and the object is within
+     ``near_anchor_m`` of that desk's anchors, the object is on that desk.
+  2. Otherwise the desk whose region contains the object's map (x, y).
+  3. Otherwise the nearest desk within ``snap_m`` (the "snap to nearest saved
+     place" fallback). If none, the position is recorded but the desk is unchanged.
+
+A move is committed only after ``confirm_frames`` consecutive frames agree on the
+same new desk, so one bad frame cannot move an object (cf. Assignment 3, Q3.1).
+"""
+
+import json
+import math
+import os
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from memory_unmerge.models import Observation, Pose2D, Pose3D
+from memory_unmerge.scene_graph import SceneGraphManager
+
+from . import geometry as geo
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_TAG_MAP = HERE / "tag_map.json"
+DEFAULT_CAMERA = HERE.parent / "pose-test" / "camera.json"
+DICT = cv2.aruco.DICT_APRILTAG_36h11
+
+
+@dataclass
+class Anchor:
+    tag_id: int
+    place_id: str
+    center: tuple          # map x, y, z of the tag center (m)
+    yaw_deg: float         # direction the tag face points in the map
+
+
+@dataclass
+class TagMap:
+    anchor_size_m: float
+    object_size_m: float
+    anchors: dict = field(default_factory=dict)      # tag_id -> Anchor
+    objects: dict = field(default_factory=dict)      # tag_id -> object_id
+
+    @classmethod
+    def load(cls, path=DEFAULT_TAG_MAP):
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        anchors = {int(k): Anchor(int(k), v["place_id"], tuple(v["center"]), float(v["yaw_deg"]))
+                   for k, v in d["anchors"].items()}
+        objects = {int(k): v for k, v in d["objects"].items()}
+        return cls(float(d["anchor_size_m"]), float(d["object_size_m"]), anchors, objects)
+
+
+@dataclass
+class Sighting:
+    object_id: str
+    position: np.ndarray        # map frame, m
+    place_id: str               # desk decided for this frame (or None)
+    rule: str                   # "anchor", "region", "snap", "none"
+    camera_center: np.ndarray   # map frame, m
+    anchors_used: list
+    reproj_px: float
+
+
+class GlassesMemoryWriter:
+    def __init__(self, graph, tag_map, camera, *, near_anchor_m=1.0, snap_m=1.0,
+                 confirm_frames=5, min_obs_interval_s=1.0, observer_id="glasses"):
+        self.graph = graph
+        self.tags = tag_map
+        self.K = np.array(camera["K"], dtype=np.float64)
+        self.dist = np.array(camera["dist"], dtype=np.float64)
+        self.near_anchor_m = near_anchor_m
+        self.snap_m = snap_m
+        self.confirm_frames = confirm_frames
+        self.min_obs_interval_s = min_obs_interval_s
+        self.observer_id = observer_id
+        self.detector = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(DICT))
+        self._pending = {}       # object_id -> (place_id, count)
+        self._last_obs = {}      # object_id -> timestamp of last stored observation
+        self._seq = 0
+        self.dirty = False
+
+    @classmethod
+    def from_files(cls, graph_path, tag_map_path=DEFAULT_TAG_MAP, camera_path=DEFAULT_CAMERA, **kw):
+        graph = SceneGraphManager.load(graph_path)
+        with open(camera_path) as f:
+            camera = json.load(f)
+        return cls(graph, TagMap.load(tag_map_path), camera, **kw)
+
+    # ----- per frame -------------------------------------------------------
+    def detect(self, gray):
+        corners, ids, _ = self.detector.detectMarkers(gray)
+        if ids is None:
+            return {}
+        return {int(i): c.reshape(4, 2) for i, c in zip(ids.flatten(), corners)}
+
+    def locate(self, found):
+        """Sightings for every object tag in view, using all anchors in view."""
+        anchors = [self.tags.anchors[i] for i in found if i in self.tags.anchors]
+        if not anchors:
+            return []
+        obj = np.vstack([geo.anchor_corners_map(a.center, a.yaw_deg, self.tags.anchor_size_m) for a in anchors])
+        img = np.vstack([found[a.tag_id] for a in anchors])
+        sol = geo.solve_camera_pose(obj, img, self.K, self.dist)
+        if sol is None:
+            return []
+        R, t, sols = sol
+        cam = geo.camera_center_map(R, t)
+        out = []
+        for tag_id, object_id in self.tags.objects.items():
+            if tag_id not in found:
+                continue
+            p_cam = geo.tag_position_camera(found[tag_id], self.tags.object_size_m, self.K, self.dist)
+            if p_cam is None:
+                continue
+            p = geo.camera_to_map(p_cam, R, t)
+            place_id, rule = self.decide_place(p, anchors)
+            out.append(Sighting(object_id, p, place_id, rule, cam, [a.tag_id for a in anchors], sols[0][2]))
+        return out
+
+    def decide_place(self, p, anchors_in_view):
+        best = None
+        for a in anchors_in_view:
+            d = float(np.linalg.norm(p - np.asarray(a.center)))
+            if d <= self.near_anchor_m and (best is None or d < best[1]):
+                best = (a.place_id, d)
+        if best:
+            return best[0], "anchor"
+        place = self.graph.place_containing(float(p[0]), float(p[1]))
+        if place is not None:
+            return place.place_id, "region"
+        near = None
+        for pl in self.graph.places.values():
+            d = math.hypot(pl.pose.x - p[0], pl.pose.y - p[1])
+            if d <= self.snap_m and (near is None or d < near[1]):
+                near = (pl.place_id, d)
+        if near:
+            return near[0], "snap"
+        return None, "none"
+
+    def process_frame(self, gray, timestamp=None):
+        """Detect, locate, update the graph. Returns a list of event dicts."""
+        timestamp = time.time() if timestamp is None else float(timestamp)
+        events = []
+        for s in self.locate(self.detect(gray)):
+            obj = self.graph.objects.get(s.object_id)
+            if obj is None:
+                continue
+            moved_to = self._confirm(s.object_id, s.place_id, obj.place_id)
+            due = timestamp - self._last_obs.get(s.object_id, -1e18) >= self.min_obs_interval_s
+            if due or moved_to:
+                self._store(s, timestamp)
+                events.append({"type": "observation", "object_id": s.object_id, "t": timestamp,
+                               "xyz": [round(float(v), 3) for v in s.position], "place_id": s.place_id,
+                               "rule": s.rule})
+            if moved_to:
+                old = obj.place_id
+                self.graph.move_object(s.object_id, moved_to)
+                self.dirty = True
+                events.append({"type": "moved", "object_id": s.object_id, "t": timestamp,
+                               "from": old, "to": moved_to})
+        return events
+
+    def _confirm(self, object_id, place_id, current):
+        """Return the new desk once it has been seen confirm_frames times in a row."""
+        if place_id is None or place_id == current:
+            self._pending.pop(object_id, None)
+            return None
+        prev, n = self._pending.get(object_id, (None, 0))
+        n = n + 1 if prev == place_id else 1
+        self._pending[object_id] = (place_id, n)
+        if n >= self.confirm_frames:
+            self._pending.pop(object_id, None)
+            return place_id
+        return None
+
+    def _store(self, s, timestamp):
+        self._seq += 1
+        obs_id = f"glasses_{int(timestamp * 1000)}_{self._seq}"
+        cam = s.camera_center
+        observation = Observation(
+            observation_id=obs_id, object_id=s.object_id, timestamp=timestamp,
+            observer_id=self.observer_id, observer_pose=Pose2D(float(cam[0]), float(cam[1]), 0.0),
+            observed_pose=Pose3D(float(s.position[0]), float(s.position[1]), float(s.position[2]), 0.0),
+            source="glasses_apriltag")
+        self.graph.add_observation(observation)
+        self._last_obs[s.object_id] = timestamp
+        self.dirty = True
+
+    # ----- persistence -----------------------------------------------------
+    def save(self, path):
+        """Write atomically so a reader (the Go2 agent) never sees a half-written file."""
+        path = Path(path)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(self.graph.to_dict(), f, indent=1)
+        os.replace(tmp, path)
+        self.dirty = False
+        return path
