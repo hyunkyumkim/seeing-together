@@ -35,7 +35,8 @@ DEMO_OBJECTS = [   # tag id, object id, category, name, first desk
 
 
 def make_tag_map(board_z):
-    raw = json.load(open(DEFAULT_PLACES, encoding="utf-8"))
+    with open(DEFAULT_PLACES, encoding="utf-8") as f:
+        raw = json.load(f)
     anchors = {}
     for i, desk in enumerate(DESKS):
         p = raw[desk]
@@ -77,10 +78,12 @@ def main():
     b.add_argument("--out", default="demo_scene.json")
     args = ap.parse_args()
     if args.cmd == "tagmap":
-        json.dump(make_tag_map(args.board_z), open(args.out, "w"), indent=1)
+        with open(args.out, "w") as f:
+            json.dump(make_tag_map(args.board_z), f, indent=1)
         print(f"wrote {args.out}")
     else:
-        g = make_scene(json.load(open(args.tag_map)))
+        with open(args.tag_map) as f:
+            g = make_scene(json.load(f))
         g.save(args.out)
         print(f"wrote {args.out}: {len(g.objects)} objects on {len(g.places)} desks")
 

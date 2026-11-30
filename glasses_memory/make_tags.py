@@ -54,7 +54,8 @@ def sheet(path, items, size_mm, per_page):
 
 def main(out_dir=HERE / "print"):
     out_dir = Path(out_dir); out_dir.mkdir(exist_ok=True)
-    tm = json.load(open(HERE / "tag_map.json"))
+    with open(HERE / "tag_map.json") as f:
+        tm = json.load(f)
     anchors = [(int(k), f"anchor {v['place_id']} {'left' if int(k) % 2 == 0 else 'right'}") for k, v in sorted(tm["anchors"].items(), key=lambda x: int(x[0]))]
     objects = [(int(k), f"object {v}") for k, v in sorted(tm["objects"].items(), key=lambda x: int(x[0]))]
     sheet(out_dir / "anchors_150mm_id0-7.pdf", anchors, 150, 1)
