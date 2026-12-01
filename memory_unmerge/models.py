@@ -119,9 +119,9 @@ class ObjectRecord:
     object_id: str
     category: str
     name: str
-    pose_3d: Pose3D
-    place_id: str
-    last_seen: float
+    pose_3d: Pose3D = None          # None until a scan measures it
+    place_id: str = ""
+    last_seen: float = 0.0
     status: str = "observed"
     observation_ids: list = field(default_factory=list)
 
@@ -134,7 +134,7 @@ class ObjectRecord:
             "object_id": self.object_id,
             "category": self.category,
             "name": self.name,
-            "pose_3d": self.pose_3d.to_dict(),
+            "pose_3d": None if self.pose_3d is None else self.pose_3d.to_dict(),
             "place_id": self.place_id,
             "last_seen": self.last_seen,
             "status": self.status,
@@ -144,7 +144,8 @@ class ObjectRecord:
     @classmethod
     def from_dict(cls, d):
         return cls(
-            d["object_id"], d["category"], d["name"], Pose3D.from_dict(d["pose_3d"]),
+            d["object_id"], d["category"], d["name"],
+            Pose3D.from_dict(d["pose_3d"]) if d.get("pose_3d") else None,
             d["place_id"], float(d["last_seen"]), d.get("status", "observed"),
             list(d.get("observation_ids", [])),
         )

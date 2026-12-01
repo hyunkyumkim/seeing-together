@@ -8,6 +8,7 @@
 #   ./go2_map.sh stop     stop mapping without saving
 #   ./go2_map.sh revert   drop unsaved changes: show the saved map again
 #   ./go2_map.sh align    line the dog up with the saved map again
+#   ./go2_map.sh here <x> <y> [heading_deg]   the dog is about at map (x, y): line up near there
 #   ./go2_map.sh status
 #   ./go2_map.sh history              list earlier saved versions
 #   ./go2_map.sh restore <YYYYMMDD_HHMMSS>   make an earlier version the saved map again and show it
@@ -16,6 +17,11 @@ MAPS=$(dirname "$(readlink -f "$0")")/go2_maps
 case "${1:-}" in
 start|new|extend|save|stop|clear|align|revert)
     curl -s -H 'Content-Type: application/json' -d "{\"action\":\"$1\"}" http://localhost:8080/map; echo ;;
+here)
+    [ $# -ge 3 ] || { echo "usage: $0 here <x> <y> [heading_deg]"; exit 1; }
+    curl -s -H 'Content-Type: application/json' \
+        -d "{\"action\":\"localize_at\",\"x\":$2,\"y\":$3${4:+,\"yaw_deg\":$4}}" http://localhost:8080/map; echo
+    sleep 8; "$0" status ;;
 status)
     curl -s http://localhost:8080/state.json | python3 -c '
 import json, sys
@@ -35,5 +41,5 @@ restore)
     echo "restored $v (the map saved at $now is in history/)"
     curl -s -H 'Content-Type: application/json' -d '{"action":"revert"}' http://localhost:8080/map >/dev/null && echo "console now shows it" ;;
 *)
-    sed -n '2,14p' "$0"; exit 1 ;;
+    sed -n '2,15p' "$0"; exit 1 ;;
 esac

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # L515 depth camera for this folder. The Pi sender is unchanged (l515_go2_pi4_bridge on the Pi).
-# This opens the SSH tunnel and runs the receiver inside go2_khang, next to the console.
+# This opens the SSH tunnel and runs the receiver inside the driver container, next to the console.
 #   ./start_l515.sh            start, or restart the receiver with the current settings
 #   ./start_l515.sh --stop     stop the receiver (finishing any recording) and the tunnel
 #   ./start_l515.sh --status   tunnel, receiver, and depth rate
@@ -11,7 +11,7 @@ STACK=$(dirname "$(readlink -f "$0")")
 PI="${L515_PI:-khang@172.17.29.72}"
 LOCAL_PORT="${L515_LOCAL_PORT:-18765}"   # 8765 on this PC is already used by go2_remote
 WEB_PORT="${L515_WEB_PORT:-8081}"
-C="${GO2_CONTAINER:-go2_khang}"
+C="${GO2_CONTAINER:-go2_seeing}"
 PARENT="${L515_PARENT_FRAME:-base_link}"
 MOUNT_XYZ="${L515_MOUNT_XYZ:-0 0 0}"
 MOUNT_RPY="${L515_MOUNT_RPY_DEG:-0 0 0}"

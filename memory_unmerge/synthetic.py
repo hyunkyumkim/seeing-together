@@ -1,17 +1,11 @@
-"""Synthetic object instances laid out on the four recorded desks.
+"""The four desks, and the objects expected on them.
 
-There is no object detector yet, and ``memory/`` has no real object poses in
-the lab frame. This fixture does not pretend otherwise. Each object's x, y
-is the desk ``target`` already stored in ``lab.places.json``, shifted a fixed
-amount across the direction from the stand pose to that target. z is a
-stand-in desk height, not a measurement. ``source`` on every observation is
-``synthetic``.
+Nobody has measured where each object sits. The initial graph records the desk
+to scan and leaves the object pose empty. A later observation, after the robot
+looks, is what fills the pose in.
 """
 
-import math
-from datetime import datetime, timezone
-
-from .models import FRAME_ID, ObjectRecord, Observation, Place, Pose2D, Pose3D
+from .models import ObjectRecord, Place, Pose2D
 
 # Same ids the console and Planner.plan already use.
 DESKS = (
@@ -20,34 +14,21 @@ DESKS = (
     ("desk_kang", "Kang's desk"),
     ("desk_joseph", "Joseph's desk"),
 )
-CATEGORIES = ("cup", "bottle", "book")
-ACROSS_M = (-0.18, 0.0, 0.18)   # meters, across the view, centered on the saved target
+# object_id, category, name, desk to scan. Poses are not measured.
+EXPECTED = (
+    ("grey_car", "toy", "grey car toy", "desk_khang"),
+    ("orange_bottle", "bottle", "orange bottle", "desk_khang"),
+    ("red_box", "box", "red rectangular box", "desk_oliver"),
+    ("macbook", "computer", "macbook computer", "desk_oliver"),
+    ("wooden_bottle", "bottle", "wooden bottle", "desk_kang"),
+    ("green_bottle", "bottle", "green bottle", "desk_joseph"),
+)
 REGION_HALF_M = 0.40
-FIXTURE_Z_M = 0.75              # not measured
-
-
-def _stamp(saved_at):
-    """Unix seconds from the place's own saved_at string. UTC, so it is stable."""
-    if not saved_at:
-        return 0.0
-    dt = datetime.strptime(saved_at, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-    return dt.timestamp()
 
 
 def _region(tx, ty):
     h = REGION_HALF_M
     return [[tx - h, ty - h], [tx + h, ty - h], [tx + h, ty + h], [tx - h, ty + h]]
-
-
-def _across(stand, target, yaw_deg):
-    vx, vy = target[0] - stand[0], target[1] - stand[1]
-    n = math.hypot(vx, vy)
-    if n < 1e-6:
-        yaw = math.radians(yaw_deg)
-        vx, vy = math.cos(yaw), math.sin(yaw)
-        n = 1.0
-    # Perpendicular to the direction the dog looks, in the map plane.
-    return -vy / n, vx / n
 
 
 def places_from_file(raw):
@@ -68,35 +49,12 @@ def places_from_file(raw):
 
 
 def build_objects(places):
-    """Three instances on each desk: cup, bottle, book. Ids are object_01 .. object_12."""
+    """The six expected objects. No pose and no observation: the robot still has to look."""
     objects = []
-    observations = []
-    n = 0
-    for place_id, _name in DESKS:
-        place = places[place_id]
-        ax, ay = _across(
-            (place.navigation_goal.x, place.navigation_goal.y),
-            (place.pose.x, place.pose.y),
-            place.navigation_goal.yaw_deg,
-        )
-        stamp = _stamp(getattr(place, "saved_at", ""))
-        for category, offset in zip(CATEGORIES, ACROSS_M):
-            n += 1
-            object_id = f"object_{n:02d}"
-            pose = Pose3D(
-                round(place.pose.x + ax * offset, 3),
-                round(place.pose.y + ay * offset, 3),
-                FIXTURE_Z_M,
-                place.navigation_goal.yaw_deg,
-            )
-            obs_id = f"obs_{object_id}"
-            obj = ObjectRecord(
-                object_id, category, f"{category} on {place.name}", pose, place_id, stamp,
-                "observed", [obs_id],
-            )
-            obs = Observation(
-                obs_id, object_id, stamp, "go2", place.navigation_goal, pose, FRAME_ID, "synthetic",
-            )
-            objects.append(obj)
-            observations.append(obs)
-    return objects, observations
+    for object_id, category, name, place_id in EXPECTED:
+        if place_id not in places:
+            raise KeyError(f"{place_id} is not loaded")
+        objects.append(ObjectRecord(
+            object_id, category, name, None, place_id, 0.0, "unknown", [],
+        ))
+    return objects

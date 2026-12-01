@@ -13,7 +13,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from .models import FRAME_ID, ObjectRecord, Observation, Place
+from .models import FRAME_ID, ObjectRecord, Observation, Place, Pose2D
 from .synthetic import build_objects, places_from_file
 
 HERE = Path(__file__).resolve().parent
@@ -77,15 +77,14 @@ class SceneGraphManager:
         return self
 
     def load_initial(self, places_path=None):
-        """Four desks plus the synthetic cup, bottle, and book on each."""
+        """Four desks and the six expected objects. Poses are unmeasured, so there are no observations."""
         path = Path(places_path or DEFAULT_PLACES)
         with open(path, encoding="utf-8") as f:
             raw = json.load(f)
         self.maps["places_json"] = str(path)
         self.places = places_from_file(raw)
-        objects, observations = build_objects(self.places)
-        for obj, obs in zip(objects, observations):
-            self._insert(obj, obs)
+        for obj in build_objects(self.places):
+            self._insert(obj, None)
         return self
 
     def register_object(self, obj, observation):
@@ -101,7 +100,8 @@ class SceneGraphManager:
 
     def _insert(self, obj, observation):
         self.objects[obj.object_id] = obj
-        self.observations[observation.observation_id] = observation
+        if observation is not None:
+            self.observations[observation.observation_id] = observation
         place = self.places[obj.place_id]
         if obj.object_id not in place.object_ids:
             place.object_ids.append(obj.object_id)
@@ -263,7 +263,7 @@ def main():
     ap.add_argument("--places", type=Path, default=DEFAULT_PLACES)
     ap.add_argument("--save", type=Path, default=FIXTURE)
     ap.add_argument("--load", type=Path)
-    ap.add_argument("--where", metavar="OBJECT_ID", help="for example object_07")
+    ap.add_argument("--where", metavar="OBJECT_ID", help="for example wooden_bottle")
     a = ap.parse_args()
     if a.load:
         graph = SceneGraphManager.load(a.load)
@@ -280,7 +280,8 @@ def main():
             "category": obj.category,
             "place_id": found["place"].place_id,
             "navigation_goal": goal.to_dict(),
-            "object_pose": obj.pose_3d.to_dict(),
+            "object_pose": None if obj.pose_3d is None else obj.pose_3d.to_dict(),
+            "status": obj.status,
         }, indent=1))
 
 
