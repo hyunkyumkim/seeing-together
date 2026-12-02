@@ -32,7 +32,9 @@ from . import geometry as geo
 HERE = Path(__file__).resolve().parent
 DEFAULT_TAG_MAP = HERE / "tag_map.json"
 DEFAULT_CAMERA = HERE.parent / "pose-test" / "camera.json"
+DEFAULT_IMU_AXES = HERE.parent / "pose-test" / "imu_axes.json"   # from pose-test/imu_tilt.py
 DICT = cv2.aruco.DICT_APRILTAG_36h11
+MAX_RANGE_M = 6.0      # tags farther than this (or behind the camera) are bad solves, not sightings
 
 
 @dataclass
@@ -69,11 +71,12 @@ class Sighting:
     camera_center: np.ndarray   # map frame, m
     anchors_used: list
     reproj_px: float
+    imu_used: bool = False
 
 
 class GlassesMemoryWriter:
     def __init__(self, graph, tag_map, camera, *, near_anchor_m=1.0, snap_m=1.0,
-                 confirm_frames=5, min_obs_interval_s=1.0, observer_id="glasses"):
+                 confirm_frames=5, min_obs_interval_s=1.0, observer_id="glasses", imu_axes=None):
         self.graph = graph
         self.tags = tag_map
         self.K = np.array(camera["K"], dtype=np.float64)
@@ -83,6 +86,8 @@ class GlassesMemoryWriter:
         self.confirm_frames = confirm_frames
         self.min_obs_interval_s = min_obs_interval_s
         self.observer_id = observer_id
+        # IMU fix: rotation from the IMU's device axes to the (rotated) camera axes, or None = off
+        self.R_ci = None if imu_axes is None else np.array(imu_axes["R_imu_to_cam"], dtype=np.float64)
         self.detector = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(DICT))
         self._pending = {}       # object_id -> (place_id, count)
         self._last_obs = {}      # object_id -> timestamp of last stored observation
@@ -103,8 +108,11 @@ class GlassesMemoryWriter:
             return {}
         return {int(i): c.reshape(4, 2) for i, c in zip(ids.flatten(), corners)}
 
-    def locate(self, found):
-        """Sightings for every object tag in view, using all anchors in view."""
+    def locate(self, found, gravity=None):
+        """Sightings for every object tag in view, using all anchors in view.
+
+        gravity: IMU gravity sample for this frame (device axes, points up), used only when the
+        writer was created with imu_axes (IMU fix). Without it, the plain PnP pose is used."""
         anchors = [self.tags.anchors[i] for i in found if i in self.tags.anchors]
         if not anchors:
             return []
@@ -114,6 +122,15 @@ class GlassesMemoryWriter:
         if sol is None:
             return []
         R, t, sols = sol
+        err = sols[0][2]
+        imu_used = False
+        if self.R_ci is not None and gravity is not None and np.linalg.norm(gravity) > 5.0:
+            Rg, tg, eg = geo.gravity_pose(obj, img, self.K, self.dist, self.R_ci @ np.asarray(gravity, float), sols)
+            # keep the IMU pose only if it still fits the image (the IMU can lag a fast head turn)
+            if self._sane(Rg, tg, obj) and eg <= max(3.0, 3 * err):
+                R, t, err, imu_used = Rg, tg, eg, True
+        if not self._sane(R, t, obj):
+            return []
         cam = geo.camera_center_map(R, t)
         out = []
         for tag_id, object_id in self.tags.objects.items():
@@ -122,10 +139,20 @@ class GlassesMemoryWriter:
             p_cam = geo.tag_position_camera(found[tag_id], self.tags.object_size_m, self.K, self.dist)
             if p_cam is None:
                 continue
+            if not (np.all(np.isfinite(p_cam)) and 0 < p_cam[2] < MAX_RANGE_M):
+                continue
             p = geo.camera_to_map(p_cam, R, t)
             place_id, rule = self.decide_place(p, anchors)
-            out.append(Sighting(object_id, p, place_id, rule, cam, [a.tag_id for a in anchors], sols[0][2]))
+            out.append(Sighting(object_id, p, place_id, rule, cam, [a.tag_id for a in anchors], err, imu_used))
         return out
+
+    @staticmethod
+    def _sane(R, t, obj):
+        """Anchors in front of the camera and within range."""
+        if not (np.all(np.isfinite(R)) and np.all(np.isfinite(t))):
+            return False
+        z = (R @ obj.T).T[:, 2] + t[2]
+        return bool(np.all(z > 0.05) and np.all(z < MAX_RANGE_M))
 
     def decide_place(self, p, anchors_in_view):
         best = None
@@ -147,11 +174,11 @@ class GlassesMemoryWriter:
             return near[0], "snap"
         return None, "none"
 
-    def process_frame(self, gray, timestamp=None):
+    def process_frame(self, gray, timestamp=None, gravity=None):
         """Detect, locate, update the graph. Returns a list of event dicts."""
         timestamp = time.time() if timestamp is None else float(timestamp)
         events = []
-        for s in self.locate(self.detect(gray)):
+        for s in self.locate(self.detect(gray), gravity):
             obj = self.graph.objects.get(s.object_id)
             if obj is None:
                 continue
@@ -161,7 +188,7 @@ class GlassesMemoryWriter:
                 self._store(s, timestamp)
                 events.append({"type": "observation", "object_id": s.object_id, "t": timestamp,
                                "xyz": [round(float(v), 3) for v in s.position], "place_id": s.place_id,
-                               "rule": s.rule})
+                               "rule": s.rule, "imu": s.imu_used})
             if moved_to:
                 old = obj.place_id
                 self.graph.move_object(s.object_id, moved_to)
@@ -191,7 +218,7 @@ class GlassesMemoryWriter:
             observation_id=obs_id, object_id=s.object_id, timestamp=timestamp,
             observer_id=self.observer_id, observer_pose=Pose2D(float(cam[0]), float(cam[1]), 0.0),
             observed_pose=Pose3D(float(s.position[0]), float(s.position[1]), float(s.position[2]), 0.0),
-            source="glasses_apriltag")
+            source="glasses_apriltag_imu" if s.imu_used else "glasses_apriltag")
         self.graph.add_observation(observation)
         self._last_obs[s.object_id] = timestamp
         self.dirty = True

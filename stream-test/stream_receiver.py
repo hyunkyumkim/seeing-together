@@ -27,6 +27,7 @@ import cv2
 import numpy as np
 
 HDR = struct.Struct(">4sqqqiiii")  # magic, seq, captureTsNs, encodedNs, devicePipeUs, w, h, jpegLen
+IMU = struct.Struct(">qfff")       # FRM2 only: imuTsNs, gx, gy, gz (gravity, device axes, points up)
 CLOCK_BASE, CLOCK_COUNT = 100, 487  # clock tags use IDs 100..586; real tags (0..99) are left alone
 
 
@@ -48,6 +49,7 @@ class Receiver(threading.Thread):
         self.port = port
         self.frames = []          # (seq, capture_ts_ns, encoded_ns, device_pipe_us, w, h, nbytes, t_recv)
         self.latest = None        # (seq, t_recv, jpeg, capture_ts_ns)
+        self.latest_imu = None    # (seq, imu_ts_ns, gx, gy, gz) for FRM2 senders, same seq as latest
         self.lock = threading.Lock()
         self.connections = 0
         self.first_recv = None
@@ -71,8 +73,9 @@ class Receiver(threading.Thread):
             try:
                 while not self.stop:
                     magic, seq, cap, enc, pipe, w, h, n = HDR.unpack(recv_exact(conn, HDR.size))
-                    if magic != b"FRM1":
+                    if magic not in (b"FRM1", b"FRM2"):
                         raise ValueError(f"bad magic {magic!r}")
+                    imu = IMU.unpack(recv_exact(conn, IMU.size)) if magic == b"FRM2" else None
                     jpeg = recv_exact(conn, n)
                     t = time.perf_counter()
                     with self.lock:
@@ -80,6 +83,7 @@ class Receiver(threading.Thread):
                             self.first_recv = t
                         self.frames.append((seq, cap, enc, pipe, w, h, n, t))
                         self.latest = (seq, t, jpeg, cap)
+                        self.latest_imu = (seq, *imu) if imu else None
             except (ConnectionError, OSError, ValueError) as e:
                 print(f"Connection ended: {e}")
             finally:

@@ -41,3 +41,28 @@ the position error can be much larger than the distance error. Report both.
 - `poses/d<cm>_a<deg>_r<k>/`: 20 frames per placement; 9 positions x 3 placements (Nov 18, home test room).
   200/60, 300/30 and 300/60 were not measured (not enough floor space).
 - `pose_frames.csv`, `pose_summary.csv`: output of `tag_pose.py --tag-mm 150 --spacing-cm 20`.
+
+## IMU tilt test (Dec 1, home test room)
+The stream app (FrameStreamActivity, imu=1) now sends the gravity sample nearest each frame (magic `FRM2`).
+Board: tags 2 (left) and 3 (right), 15 cm, centers 20 cm apart, upright on a wall.
+```powershell
+python imu_grab.py          # mouse: left click = record, right click = skip; or --auto (beeps, hands-free)
+python imu_tilt.py --tag-mm 150 --spacing-cm 20 --ids 2 3
+```
+`imu_grab.py` records: nodding at 70 cm (sync), 7 head poses at 70 cm (IMU-to-camera axes), head-on 100/200/300 cm x 3.
+`imu_tilt.py` compares three estimates of the glasses position:
+plain (lowest reprojection error, as above), IMU pick (the PnP solution whose up axis agrees with gravity),
+IMU fix (pitch and roll from gravity; only heading and position solved).
+
+| Head-on | Plain | IMU pick | IMU fix | Detected |
+|---|---|---|---|---|
+| 100 cm | 7.8 ± 2.9 cm | 7.8 ± 2.9 cm | 6.6 ± 1.1 cm | 100% |
+| 200 cm | 29.3 ± 12.2 cm | 28.6 ± 11.8 cm | 14.2 ± 8.3 cm | 100% |
+| 300 cm | 72.7 ± 14.2 cm | 64.4 ± 13.9 cm | 36.5 ± 20.7 cm | 78% |
+
+- Sync: IMU sample vs frame time median 0.1 ms (95% within 4.4 ms); while nodding the IMU lags about 14 ms.
+- Axes: 200 frames, fit residual median 1.25 deg (`imu_axes.json`, used by `glasses_memory --imu-fix`).
+- With IMU fix the vertical spread drops from 26.5 to 0.3 cm (200 cm) and from 68.8 to 0.7 cm (300 cm).
+  The remaining error is sideways (heading), which gravity cannot observe.
+- About 6 cm of the 100 cm error is a constant offset (lens about 6 cm above the tag centers).
+- Files: `imu_axes.json`, `imu_frames.csv`, `imu_summary.csv`. Raw frames (`poses_imu/`) are kept locally.

@@ -84,12 +84,12 @@
   }
  },
  "objects": {
-  "10": "demo_book",
-  "11": "demo_box",
-  "12": "demo_binder",
-  "13": "demo_tumbler",
-  "14": "demo_notebook",
-  "15": "demo_case"
+  "10": "grey_car",
+  "11": "orange_bottle",
+  "12": "red_box",
+  "13": "macbook",
+  "14": "wooden_bottle",
+  "15": "green_bottle"
  },
  "note": "Anchor centers are placeholders at each desk target until measured in the lab."
 }

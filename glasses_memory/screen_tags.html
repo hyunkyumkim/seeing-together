@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>glasses_memory screen tags</title>
+<style>
+ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:system-ui,sans-serif}
+ img{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
+ #hud{position:absolute;left:8px;bottom:6px;font-size:13px;color:#888}
+ #cal{position:absolute;left:5%;top:30%;font-size:16px}
+ #bar{height:24px;background:#000;margin:10px 0}
+</style></head><body>
+<div id="stage"></div>
+<div id="cal"><b>Calibration</b>: hold a ruler on the screen. Press + / - (coarse) or ] / [ (fine) until the black bar is exactly 10.0 cm.
+ <div id="bar"></div><span id="pxcm"></span></div>
+<div id="hud"></div>
+<script>
+// Tag sizes = outer black square. Must match tag_map.json: anchors 15 cm, objects 10 cm.
+const TAG = {"0": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAAAAADhZOFXAAAAJElEQVQIHS3BsQEAMAzDIPT/0W6GQr6wENOSs1bOJGska035HmaLCwk1BsAKAAAAAElFTkSuQmCC", "1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAAAAADhZOFXAAAAJElEQVQIHS3BsQEAMAzDIPT/0W6HQE6WRda08k3CUEZLTFPOA56HCwlNTeV5AAAAAElFTkSuQmCC", "2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAAAAADhZOFXAAAAI0lEQVQIHS3BgQkAMBADIW//oVMorzkxIixkWeRbsSwZTTkPKI0JCeiqDfoAAAAASUVORK5CYII=", "3": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAAAAADhZOFXAAAAJElEQVQIHS3BsQEAMAzDIPT/0W6HQE6+SSxTlrUysjJCllHOA4yICwk+5YtEAAAAAElFTkSuQmCC", "10": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAAAAADhZOFXAAAAIklEQVQIHS3BsQEAAAjDIPL/0XUR8mJCjFYWS6xRhsiayDtoiAoJk0f6FwAAAABJRU5ErkJggg=="};
+const ANCHOR_CM = 15, OBJECT_CM = 10, SPACING_CM = 20;     // anchor centers 20 cm apart
+const OBJ_DX_CM = 25, OBJ_DY_CM = 3;                         // object center: 25 cm right, 3 cm below the board center
+// center of the whole group (left anchor edge .. object right edge), so it sits in the middle of the screen
+const GROUP_CX_CM = (OBJ_DX_CM + OBJECT_CM / 2 - SPACING_CM / 2 - ANCHOR_CM / 2) / 2;
+const MODES = {
+  "1": {name: "desk_khang + object", anchors: [0, 1], object: true},
+  "2": {name: "desk_oliver + object", anchors: [2, 3], object: true},
+  "3": {name: "desk_khang anchors only", anchors: [0, 1], object: false},
+  "4": {name: "object only (no anchors)", anchors: [], object: true},
+};
+let pxPerCm = 37.8, mode = "c";
+try { pxPerCm = parseFloat(localStorage.getItem("pxPerCm")) || pxPerCm; } catch (e) {}
+const stage = document.getElementById("stage"), hud = document.getElementById("hud"), cal = document.getElementById("cal");
+
+function place(id, cx, cy, cm) {           // cx, cy, cm in cm; (0,0) = board center = screen center
+  const img = document.createElement("img"), s = cm * pxPerCm;
+  img.src = TAG[id];
+  img.style.width = img.style.height = s + "px";
+  img.style.left = (innerWidth / 2 + (cx - GROUP_CX_CM) * pxPerCm - s / 2) + "px";   // shift left so the group is centered
+  img.style.top = (innerHeight / 2 + cy * pxPerCm - s / 2) + "px";
+  stage.appendChild(img);
+}
+function draw() {
+  stage.innerHTML = "";
+  cal.style.display = mode === "c" ? "block" : "none";
+  document.getElementById("bar").style.width = (10 * pxPerCm) + "px";
+  document.getElementById("pxcm").textContent = pxPerCm.toFixed(2) + " px/cm";
+  if (mode !== "c") {
+    const m = MODES[mode];
+    m.anchors.forEach((id, k) => place(id, (k ? 1 : -1) * SPACING_CM / 2, 0, ANCHOR_CM));
+    if (m.object) place(10, OBJ_DX_CM, OBJ_DY_CM, OBJECT_CM);
+    const need = (SPACING_CM / 2 + ANCHOR_CM / 2 + OBJ_DX_CM + OBJECT_CM / 2) * pxPerCm;
+    const warn = need > innerWidth ? "  |  SCREEN TOO NARROW" : "";
+    hud.textContent = `[${mode}] ${m.name}  |  ${pxPerCm.toFixed(2)} px/cm${warn}  |  keys: 1 2 3 4, C calibrate, F fullscreen`;
+  } else hud.textContent = "keys: 1 2 3 4, C calibrate, F fullscreen";
+}
+addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (MODES[k] || k === "c") mode = k;
+  else if (k === "+" || k === "=") pxPerCm += 0.2;
+  else if (k === "-" || k === "_") pxPerCm -= 0.2;
+  else if (k === "]") pxPerCm += 0.02;
+  else if (k === "[") pxPerCm -= 0.02;
+  else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  try { localStorage.setItem("pxPerCm", pxPerCm); } catch (err) {}
+  draw();
+});
+addEventListener("resize", draw);
+draw();
+</script></body></html>

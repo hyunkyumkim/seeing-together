@@ -8,9 +8,9 @@ geometry tested in pose-test). Until the boards are measured in the lab, the boa
 center is placed at the desk ``target`` from lab.places.json, at height --board-z,
 facing the dog's stand pose. Edit the numbers in tag_map.json after measuring.
 
-Objects. A small set of real objects, one 10 cm tag each. Their first desk is the
-robot's initial memory; replace it with what the Go2 actually recorded when that
-exists.
+Objects. Khang's six lab objects (memory_unmerge/fixtures/initial_scene.json), one
+10 cm tag each. For the live run, copy that fixture and pass the copy as --scene;
+``scene`` here only builds a stand-alone scene for tests.
 """
 
 import argparse
@@ -24,13 +24,13 @@ from memory_unmerge.scene_graph import DEFAULT_PLACES, SceneGraphManager
 HERE = Path(__file__).resolve().parent
 DESKS = ("desk_khang", "desk_oliver", "desk_kang", "desk_joseph")
 SPACING_M = 0.20
-DEMO_OBJECTS = [   # tag id, object id, category, name, first desk
-    (10, "demo_book", "book", "red book", "desk_khang"),
-    (11, "demo_box", "box", "tissue box", "desk_oliver"),
-    (12, "demo_binder", "binder", "blue binder", "desk_kang"),
-    (13, "demo_tumbler", "tumbler", "tumbler", "desk_joseph"),
-    (14, "demo_notebook", "notebook", "notebook", "desk_khang"),
-    (15, "demo_case", "case", "glasses case", "desk_kang"),
+DEMO_OBJECTS = [   # tag id, object id, category, name, first desk  (ids match memory_unmerge/fixtures/initial_scene.json)
+    (10, "grey_car", "toy", "grey car toy", "desk_khang"),
+    (11, "orange_bottle", "bottle", "orange bottle", "desk_khang"),
+    (12, "red_box", "box", "red rectangular box", "desk_oliver"),
+    (13, "macbook", "computer", "macbook computer", "desk_oliver"),
+    (14, "wooden_bottle", "bottle", "wooden bottle", "desk_kang"),
+    (15, "green_bottle", "bottle", "green bottle", "desk_joseph"),
 ]
 
 

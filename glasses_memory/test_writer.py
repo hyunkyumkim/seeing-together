@@ -76,6 +76,7 @@ class Scene:
         normal, right, up = R_mt[:, 2], R_mt[:, 0], R_mt[:, 1]
         cam = board + normal * dist + up * 0.35 + right * 0.1
         R_cm, t_cm = look_at(cam, board - up * 0.1)
+        self.last_R = R_cm
         tags = [(a.tag_id, 0.15, a.center, R_mt) for a in anchors]
         truth = {}
         for tag_id, dr, du, dn in objects:
@@ -95,14 +96,45 @@ class Locate(unittest.TestCase):
         sightings = self.w.locate(self.w.detect(img))
         self.assertEqual(len(sightings), 1)
         s = sightings[0]
-        self.assertEqual((s.object_id, s.place_id, s.rule), ("demo_book", "desk_khang", "anchor"))
-        err = np.linalg.norm(s.position - truth["demo_book"])
+        self.assertEqual((s.object_id, s.place_id, s.rule), ("grey_car", "desk_khang", "anchor"))
+        err = np.linalg.norm(s.position - truth["grey_car"])
         self.assertLess(err, 0.05, f"position error {err:.3f} m")
 
     def test_no_anchor_no_update(self):
         img, _ = self.s.desk_view("desk_khang", [(10, 0.30, -0.20, 0.10)])
         found = {k: v for k, v in self.w.detect(img).items() if k == 10}
         self.assertEqual(self.w.locate(found), [])
+
+
+class ImuFix(unittest.TestCase):
+    R_CI = cv2.Rodrigues(np.array([0.3, 1.0, 0.2]) / np.linalg.norm([0.3, 1.0, 0.2]) * 1.9)[0]
+
+    def setUp(self):
+        self.s = Scene()
+        self.w = GlassesMemoryWriter(self.s.graph, self.s.tags, CAM, imu_axes={"R_imu_to_cam": self.R_CI.tolist()})
+
+    def gravity(self):
+        """What the IMU would read: map up in device axes, 9.81 m/s^2."""
+        return self.R_CI.T @ (self.s.last_R @ np.array([0, 0, 1.0])) * 9.81
+
+    def test_imu_fix_position(self):
+        img, truth = self.s.desk_view("desk_kang", [(14, 0.30, -0.20, 0.10)], dist=1.2)
+        s = self.w.locate(self.w.detect(img), self.gravity())[0]
+        self.assertTrue(s.imu_used)
+        self.assertEqual((s.object_id, s.place_id), ("wooden_bottle", "desk_kang"))
+        self.assertLess(np.linalg.norm(s.position - truth["wooden_bottle"]), 0.05)
+
+    def test_without_gravity_falls_back(self):
+        img, truth = self.s.desk_view("desk_kang", [(14, 0.30, -0.20, 0.10)])
+        s = self.w.locate(self.w.detect(img), None)[0]
+        self.assertFalse(s.imu_used)
+        self.assertLess(np.linalg.norm(s.position - truth["wooden_bottle"]), 0.05)
+
+    def test_source_marks_imu(self):
+        img, _ = self.s.desk_view("desk_kang", [(14, 0.30, -0.20, 0.10)])
+        self.w.process_frame(img, 5000.0, self.gravity())
+        obs = [self.s.graph.observations[i] for i in self.s.graph.get_object("wooden_bottle").observation_ids]
+        self.assertEqual(obs[-1].source, "glasses_apriltag_imu")
 
 
 class Moves(unittest.TestCase):
@@ -115,7 +147,7 @@ class Moves(unittest.TestCase):
         return [self.s.desk_view(desk, [(10, -0.25, -0.20, 0.10)], rng=self.rng)[0] for _ in range(n)]
 
     def test_move_needs_confirmation(self):
-        self.assertEqual(self.s.graph.get_object("demo_book").place_id, "desk_khang")
+        self.assertEqual(self.s.graph.get_object("grey_car").place_id, "desk_khang")
         events = []
         for k, img in enumerate(self.frames_at("desk_oliver", 5)):
             ev = self.w.process_frame(img, timestamp=1000.0 + k)
@@ -126,7 +158,7 @@ class Moves(unittest.TestCase):
         moved = [e for e in events if e["type"] == "moved"]
         self.assertEqual(len(moved), 1)
         self.assertEqual((moved[0]["from"], moved[0]["to"]), ("desk_khang", "desk_oliver"))
-        found = self.s.graph.where_is("demo_book")
+        found = self.s.graph.where_is("grey_car")
         self.assertEqual(found["place"].place_id, "desk_oliver")
         self.assertEqual(found["object"].last_seen, 1004.0)
 
@@ -135,7 +167,7 @@ class Moves(unittest.TestCase):
         for k, img in enumerate(imgs):
             for e in self.w.process_frame(img, timestamp=2000.0 + k):
                 self.assertNotEqual(e["type"], "moved")
-        self.assertEqual(self.s.graph.get_object("demo_book").place_id, "desk_khang")
+        self.assertEqual(self.s.graph.get_object("grey_car").place_id, "desk_khang")
 
     def test_observation_rate_limit(self):
         w = GlassesMemoryWriter(self.s.graph, self.s.tags, CAM, min_obs_interval_s=1.0)
@@ -151,8 +183,8 @@ class Moves(unittest.TestCase):
         path = Path(tempfile.mkdtemp()) / "scene.json"
         self.w.save(path)
         g = SceneGraphManager.load(path)
-        self.assertEqual(g.get_object("demo_book").place_id, "desk_oliver")
-        sources = {g.observations[i].source for i in g.get_object("demo_book").observation_ids}
+        self.assertEqual(g.get_object("grey_car").place_id, "desk_oliver")
+        sources = {g.observations[i].source for i in g.get_object("grey_car").observation_ids}
         self.assertIn("glasses_apriltag", sources)
         self.assertFalse(path.with_suffix(".json.tmp").exists())
 

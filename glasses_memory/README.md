@@ -19,6 +19,15 @@ glasses (FrameStreamActivity) --JPEG/TCP--> live.py --> writer.py --> scene.json
 6. The file is written atomically (`.tmp` + rename), so the Go2 side never reads a half-written file.
 
 No anchor in view → nothing is written (an object position without a map frame is not trusted).
+A pose with anchors behind the camera or farther than 6 m is dropped.
+
+`--imu-fix`: pitch and roll come from the glasses' gravity sensor and only heading and position are solved
+(see pose-test, IMU tilt test). If that pose does not fit the image (fast head turn), the plain PnP pose is
+used. Observations made with it have `source="glasses_apriltag_imu"`.
+
+Home monitor test (Dec 1, `screen_tags.html`, 1 m): object position error 1.0 cm mean without IMU and
+1.5–2.0 cm with IMU fix (max 8.7 cm while shaking the head); desk moves in both directions after 5 frames;
+no records with anchors hidden; no false moves.
 
 ## Files
 | File | What |
@@ -28,6 +37,7 @@ No anchor in view → nothing is written (an object position without a map frame
 | `live.py` | runs the writer on the glasses stream or on saved images, overlay window, event log |
 | `setup_demo.py` | writes `tag_map.json` (placeholder anchor poses) and a demo scene (6 objects, 4 desks) |
 | `make_tags.py` | print sheets: anchors 150 mm IDs 0–7, objects 100 mm IDs 10–15 |
+| `screen_tags.html` | monitor test without printing: anchors + object tag at true size, keys 1–4 switch desks |
 | `test_writer.py` | synthetic tests (rendered frames, real calibration) |
 
 ## Run
@@ -38,6 +48,10 @@ python -m glasses_memory.setup_demo tagmap               # only if tag_map.json 
 python -m glasses_memory.setup_demo scene --out demo_scene.json
 python -m glasses_memory.live --scene demo_scene.json   # start the glasses app first (see stream-test)
 python -m glasses_memory.live --scene demo_scene.json --dry-run   # look only, write nothing
+
+# against Khang's scene (objects grey_car, orange_bottle, red_box, macbook, wooden_bottle, green_bottle = tags 10-15)
+copy memory_unmerge\fixtures\initial_scene.json live_scene.json
+python -m glasses_memory.live --scene live_scene.json --imu-fix   # tilt from the glasses IMU (pose-test/imu_axes.json)
 ```
 
 ## Before the lab run
