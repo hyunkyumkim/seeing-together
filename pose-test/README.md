@@ -65,4 +65,4 @@ IMU fix (pitch and roll from gravity; only heading and position solved).
 - With IMU fix the vertical spread drops from 26.5 to 0.3 cm (200 cm) and from 68.8 to 0.7 cm (300 cm).
   The remaining error is sideways (heading), which gravity cannot observe.
 - About 6 cm of the 100 cm error is a constant offset (lens about 6 cm above the tag centers).
-- Files: `imu_axes.json`, `imu_frames.csv`, `imu_summary.csv`. Raw frames (`poses_imu/`) are kept locally.
+- Files: `imu_axes.json`, `imu_frames.csv`, `imu_summary.csv`, and the raw frames with IMU samples in `poses_imu/<item>/` (`frame_###.jpg` + `imu.csv`).
