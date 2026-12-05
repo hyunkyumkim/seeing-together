@@ -34,7 +34,8 @@ body {
   font: 17px/1.55 var(--text); letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; height: auto; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
+figure { margin-inline: 0; }
 a { color: var(--robot); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code { font: 500 .86em var(--mono); background: var(--fill); padding: 1px 6px; border-radius: 6px; }
