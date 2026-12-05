@@ -201,18 +201,6 @@
     onVisible(host, function () { fills.forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); });
   }
 
-  /* ---------------- per-question table ---------------- */
-  function perq() {
-    var tb = document.querySelector("#perqTable tbody");
-    if (!tb) return;
-    Q.forEach(function (r) {
-      var tr = document.createElement("tr");
-      function cell(s, t) { return '<td><span class="' + (s ? "ok" : "no") + '">' + t.toFixed(1) + " s <i>" + (s ? "found" : "missed") + "</i></span></td>"; }
-      tr.innerHTML = "<td>" + r.q + "</td><td>" + r.task + "</td><td>" + r.sc + "</td><td>" + (r.obj || "–") + "</td>" + cell(r.rs, r.rt) + cell(r.os, r.ot);
-      tb.appendChild(tr);
-    });
-  }
-
   /* ---------------- visibility helpers ---------------- */
   function onVisible(node, fn) {
     if (!("IntersectionObserver" in window)) return fn();
@@ -276,6 +264,6 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
 
-  srChart(); stChart(); poseChart(); perq();
+  srChart(); stChart(); poseChart();
   reveals(); counters(); nav(); lightbox();
 })();

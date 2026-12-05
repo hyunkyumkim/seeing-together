@@ -242,12 +242,6 @@ table.results td:first-child { font-weight: 600; }
 table.results td.win { color: var(--c-two); font-weight: 600; }
 table.results tr.total td { border-top: 2px solid var(--ink3); background: var(--band); }
 table.results { font-variant-numeric: tabular-nums; }
-table.perq { font-size: 14px; font-variant-numeric: tabular-nums; }
-.ok, .no { display: inline-flex; align-items: center; gap: 6px; }
-.ok::before, .no::before { font-weight: 700; }
-.ok::before { content: "✓"; color: var(--agent); }
-.no::before { content: "✗"; color: #b4232c; }
-.ok i, .no i { font-style: normal; color: var(--ink2); }
 
 .takeaways { display: grid; gap: 14px; margin-top: 28px; }
 @media (min-width: 860px) { .takeaways { grid-template-columns: repeat(3, 1fr); } }
