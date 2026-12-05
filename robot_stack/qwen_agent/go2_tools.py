@@ -190,27 +190,148 @@ def view_map():
     return text, [("lab map", img)]
 
 
+# The desk and object from the last where_is or go_to(place=...). At the four object desks the
+# head camera looks under the desktop, so checks and scans there use the L515.
+REPO = Path(__file__).resolve().parents[2]
+DEFAULT_SCENE = REPO / "live_scene.json"
+OBJECTS = REPO / "objects"
+L515_DESKS = frozenset({"desk_khang", "desk_oliver", "desk_kang", "desk_joseph"})
+_PLACE = ""
+_OBJECT = ""
+_SCENE = ""
+L515_HINT = ("At this desk the head camera looks under the desktop. "
+             "Check the object with depth_view (L515 colour) and compare it with the reference photo. "
+             "If it is not clearly in that frame, look_around: that scan uses the L515 too.")
+
+
+def _aim(place_id):
+    global _PLACE
+    _PLACE = place_id or ""
+
+
+def _seek(object_id, scene=""):
+    global _OBJECT, _SCENE
+    _OBJECT = object_id or ""
+    _SCENE = scene or ""
+
+
+def _at_l515_desk():
+    return _PLACE in L515_DESKS
+
+
+def reference_file(folder, object_id, name, place_id=""):
+    """The saved photo in objects/ for this object, or None."""
+    folder = Path(folder)
+    if not folder.is_dir():
+        return None
+    oid = str(object_id or "").lower()
+    slug = str(name or "").lower().replace(" ", "_")
+    person = str(place_id or "").removeprefix("desk_")
+    hits = []
+    for path in folder.glob("*.jpg"):
+        stem = path.stem.lower()
+        if (oid and oid in stem) or (slug and slug in stem):
+            hits.append(path)
+    if not hits:
+        return None
+    hits.sort(key=lambda p: (not p.stem.lower().startswith(person), p.name))
+    return hits[0]
+
+
+def _reference_image():
+    """(caption, image) for the object where_is is looking for, or None."""
+    if not _OBJECT:
+        return None
+    try:
+        graph, _missing = _load_scene(_SCENE)
+        obj, _why = _match_object(graph, _OBJECT)
+    except (FileNotFoundError, OSError, ValueError):
+        return None
+    if obj is None:
+        return None
+    path = reference_file(OBJECTS, obj.object_id, obj.name, obj.place_id)
+    if path is None:
+        return None
+    try:
+        img = shrink(path.read_bytes(), PHOTO_W)
+    except (OSError, ValueError):
+        return None
+    return f"reference photo of {obj.name} ({path.name}). Match this object, not a similar one.", img
+
+
+def _attach_reference(text, images):
+    ref = _reference_image()
+    if ref is None:
+        return text, images
+    note = ("The first image is the saved reference from objects/. "
+            "Later images are the live camera. found=true only if the live view shows that same object.")
+    if "saved reference" not in text:
+        text = text + "\n" + note
+    return text, [ref] + list(images)
+
+
 def take_photo(note=""):
+    if _at_l515_desk():
+        return depth_view(note=note or "L515 check at the desk")
     out = call("photo", timeout=30, inline=True, note=note)
     if out.get("result") != "done":
-        return brief(out), []
-    return pose_text(out), photo_images(out)
+        return _attach_reference(brief(out), [])
+    return _attach_reference(pose_text(out), photo_images(out))
 
 
 def look_around(n=4, note=""):
     n = max(1, min(12, int(n)))
+    if _at_l515_desk():
+        return l515_scan(n, note)
     out = call("look_around", timeout=150, n=n, inline=True, note=note, timeout_s=120)
-    return brief(out) + "\n" + pose_text(out), photo_images(out)
+    return _attach_reference(brief(out) + "\n" + pose_text(out), photo_images(out))
+
+
+def _l515_color(label):
+    try:
+        with urllib.request.urlopen(L515 + "/color.jpg", timeout=3) as r:
+            if r.status != 200:
+                return None
+            return label, shrink(r.read(), PHOTO_W)
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def l515_scan(n=4, note=""):
+    """Turn in place and grab an L515 colour frame at each heading. Does not use the head camera."""
+    n = max(1, min(12, int(n)))
+    lines = ["Scanning with the L515. The head camera is not used."]
+    if note:
+        lines.append(f"note: {note}")
+    images = []
+    step = 360.0 / n
+    for i in range(n):
+        frame = _l515_color(f"L515 view {i + 1}/{n}")
+        if frame is None:
+            lines.append(f"view {i + 1}/{n}: no L515 frame")
+        else:
+            images.append(frame)
+            lines.append(f"view {i + 1}/{n}: L515 colour")
+        if i + 1 == n:
+            break
+        turned, _imgs = turn(step)
+        lines.append(turned.replace("\n", " | "))
+        if any(word in turned for word in ("refused", "blocked", "error", "failed")):
+            lines.append("Stopped the scan because the turn did not finish.")
+            break
+    if not images:
+        lines.append("No L515 frames. The bridge on port 8081 may be down.")
+    return _attach_reference("\n".join(lines), images)
 
 
 def _scene_path(scene):
-    """The shared scene file. GO2_SCENE overrides the default fixture."""
+    """The shared scene file. GO2_SCENE overrides live_scene.json."""
     if scene:
         return Path(scene)
     env = os.environ.get("GO2_SCENE")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parents[2] / "memory_unmerge" / "fixtures" / "initial_scene.json"
+    return DEFAULT_SCENE
 
 
 def _load_scene(scene):
@@ -253,23 +374,33 @@ def where_is(object_id, scene="", note=""):
     obj, why = _match_object(graph, object_id)
     if obj is None:
         return why, []
+    path = _scene_path(scene)
     try:
         x, y, yaw = graph.goal_for_planner(obj.object_id)
     except missing as e:
         return f"scene has no goal for {e}", []
     yaw_deg = math.degrees(yaw)
     place = graph.get_place(obj.place_id)
-    stand = f"Stand at x={x:.2f} y={y:.2f} facing {yaw_deg:.0f}° and take a photo before reporting it is there."
+    _aim(place.place_id)
+    _seek(obj.object_id, scene)
+    ref = reference_file(OBJECTS, obj.object_id, obj.name, obj.place_id)
+    ref_line = (f"Reference photo: {ref.name}." if ref
+                else "No reference photo in objects/ for this object.")
+    if place.place_id in L515_DESKS:
+        stand = (f"Stand at x={x:.2f} y={y:.2f} facing {yaw_deg:.0f}°. {L515_HINT} {ref_line}")
+    else:
+        stand = (f"Stand at x={x:.2f} y={y:.2f} facing {yaw_deg:.0f}° and take a photo "
+                 f"before reporting it is there. {ref_line}")
     if obj.pose_3d is None or obj.status == "unknown":
-        header = (f"{obj.object_id} ({obj.name}) is expected at {place.place_id}. "
+        header = (f"{obj.object_id} ({obj.name}) is at {place.place_id} in {path.name}. "
                   f"Its pose was not measured, so this drives to that desk to scan it, "
                   f"not to a known object coordinate. {stand}")
     else:
-        header = (f"{obj.object_id} ({obj.name}, {obj.category}) is at {place.place_id}, "
+        header = (f"{obj.object_id} ({obj.name}, {obj.category}) is at {place.place_id} in {path.name}, "
                   f"last seen {obj.last_seen:.0f}, status {obj.status}. "
                   f"Object is at ({obj.pose_3d.x:.2f}, {obj.pose_3d.y:.2f}). {stand}")
     drive, images = go_to(x=x, y=y, yaw_deg=yaw_deg, note=note or f"where_is {obj.object_id}")
-    return header + "\n" + drive, images
+    return _attach_reference(header + "\n" + drive, images)
 
 
 def go_to(place="", x=None, y=None, yaw_deg=None, note=""):
@@ -282,8 +413,13 @@ def go_to(place="", x=None, y=None, yaw_deg=None, note=""):
             args["yaw_deg"] = float(yaw_deg)
     else:
         return "give place, or x and y", []
+    if place:
+        _aim(place)
     out = call("go_to", timeout=140, **args)
-    return brief(out) + "\n" + pose_text(out), []
+    text = brief(out) + "\n" + pose_text(out)
+    if place in L515_DESKS:
+        text += "\n" + L515_HINT
+    return text, []
 
 
 def move(metres, note=""):
@@ -343,7 +479,7 @@ def depth_view(note=""):
         lines.append(f"L515 streaming at {st['fps']:.1f} fps.")
     if not lines:
         lines.append("L515 answered, but no frames or distances came back.")
-    return "\n".join(lines), images
+    return _attach_reference("\n".join(lines), images)
 
 
 def list_objects():
@@ -475,20 +611,22 @@ TOOLS = [
     {"name": "view_map", "description": "The lab map as an image: white = open floor, black = walls and furniture, grey = "
      "not mapped, grid lines every metre, blue dots = places, green marks = labelled objects, orange circles = "
      "keep-out, red arrow = the dog. Use it to plan where to go and to pick x/y for go_to.", "parameters": _p()},
-    {"name": "take_photo", "description": "Stop, wait until the dog is still, and take one photo with the front camera "
-     "(head height ~0.3 m, about 80° wide). Returns the image and where it was taken.",
+    {"name": "take_photo", "description": "Stop, wait until the dog is still, and take one photo. "
+     "Returns the image and where it was taken. At desk_khang, desk_oliver, desk_kang, and desk_joseph "
+     "this is the L515 colour camera, because the head camera looks under those desks. "
+     "If a reference photo exists in objects/, it is the first image; later images are the live camera.",
      "parameters": _p(note={"type": "string", "description": "short note for the people watching"})},
     {"name": "look_around", "description": "Take n photos (1-12) while turning a full circle in place, in n equal steps. "
-     "Good for getting oriented or searching a spot. Returns all the photos.",
+     "Good for getting oriented or searching a spot. At desk_khang, desk_oliver, desk_kang, and desk_joseph "
+     "each frame is from the L515. The saved reference photo, if any, is included first.",
      "parameters": _p(n={"type": "integer", "description": "number of photos, default 4"},
                       note={"type": "string"})},
-    {"name": "where_is", "description": "Look up an object in the shared scene file (glasses and robot memory) and drive "
-     "to the stand pose goal_for_planner returns. That is where the dog stops to see the object, not the object's own "
-     "coordinates. The initial objects have no measured pose: grey_car, orange_bottle, red_box, macbook, "
-     "wooden_bottle, green_bottle. where_is drives to that desk so you can scan it, then take_photo.",
+    {"name": "where_is", "description": "Look up an object in live_scene.json (the file the glasses update) and drive "
+     "to that desk's stand pose. That is where the dog stops to see the object, not the object's own coordinates. "
+     "Then take_photo and compare the live view with the reference photo from objects/.",
      "parameters": _p(object_id={"type": "string", "required": True,
                                 "description": "object id, or a unique name or category"},
-                      scene={"type": "string", "description": "scene JSON path; default is GO2_SCENE or the lab fixture"},
+                      scene={"type": "string", "description": "scene JSON path; default is GO2_SCENE or live_scene.json"},
                       note={"type": "string"})},
     {"name": "go_to", "description": "Drive to a saved place (place=id) or a map point (x, y in metres, optional yaw_deg "
      "to face after). Plans a route around furniture and keep-out zones, re-plans around new obstacles, stops if "
@@ -505,8 +643,9 @@ TOOLS = [
      "0 = level. Walking levels it again. Then take_photo.",
      "parameters": _p(degrees={"type": "number", "required": True})},
     {"name": "depth_view", "description": "Look with the RealSense L515 on the dog: colour, a depth image (red = near, "
-     "blue = 5 m or more), and distances ahead, left and right. Use it to judge how far something is or whether a gap "
-     "is wide enough. Does not move the dog. If the bridge is offline, use take_photo.",
+     "blue = 5 m or more), and distances ahead, left and right. At the four object desks this is how you check "
+     "an object, and the reference photo from objects/ is included when one exists. Does not move the dog. "
+     "If the bridge is offline, the reply says so.",
      "parameters": _p(note={"type": "string"})},
     {"name": "list_objects", "description": "Labelled things on the lab map (desks, doors, the water cooler, and printed "
      "markers) with map coordinates. These are the things, not the standing spots; go_to uses place ids from list_places.",

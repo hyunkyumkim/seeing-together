@@ -46,13 +46,47 @@ def openai_tools():
             for t in tools.TOOLS]
 
 
-def system_prompt(native_tools=False):
-    with open(os.path.join(HERE, "prompt.md")) as f:
+def system_prompt(native_tools=False, path=None):
+    with open(path or os.path.join(HERE, "prompt.md")) as f:
         base = f.read().strip()
+    if os.environ.get("GO2_BASELINE") == "1":
+        base = BASELINE + "\n\n" + base
     if native_tools:
         return base + "\n\nThe tools are available as functions. Call exactly one each turn."
     specs = "\n".join(json.dumps(t) for t in openai_tools())
     return base + TOOLS_BLOCK.format(specs=specs)
+
+
+BASELINE = """This is the baseline search. The only scene file is the initial scene. Ignore any glasses update.
+You have 3 trials, meaning 3 desks.
+Trial 1: where_is for the object. That is the desk in the initial scene. Then take_photo and compare it with the reference photo.
+If the live picture does not show that same object, trial 2 and trial 3 are each go_to to one other of desk_khang, desk_oliver, desk_kang, desk_joseph that you have not scanned yet, then scan once.
+After 3 desks, finish. found=true only when the live picture matches the reference."""
+
+
+CARRIERS = ("desk_khang", "desk_oliver", "desk_kang", "desk_joseph")
+
+
+def trial_decision(visited, limit, dest):
+    """Return (visited, refusal). refusal is None when the tool may run."""
+    if dest is None:
+        return list(visited), None
+    if dest == "coordinates":
+        return list(visited), ("refused: this baseline drives only to a desk id. "
+                               "Trial 1 is where_is. Later trials are go_to(place=<one other desk>).")
+    if dest == "unknown":
+        return list(visited), "refused: that object is not in the initial scene."
+    if dest not in CARRIERS:
+        return list(visited), (f"refused: {dest} is not one of the four desks "
+                               f"({', '.join(CARRIERS)}).")
+    visited = list(visited)
+    if dest in visited:
+        return visited, None
+    if len(visited) >= limit:
+        return visited, (f"refused: {limit} trials already used ({', '.join(visited)}). "
+                         "Call finish with what you saw.")
+    visited.append(dest)
+    return visited, None
 
 
 def _first_json(s):
@@ -120,10 +154,10 @@ def prune_images(messages, keep):
 
 
 class Session:
-    def __init__(self, vlm, max_steps, keep_images, run_dir, native_tools=False):
+    def __init__(self, vlm, max_steps, keep_images, run_dir, native_tools=False, prompt_path=None):
         self.vlm, self.max_steps, self.keep_images, self.run_dir = vlm, max_steps, keep_images, run_dir
         self.native_tools = native_tools
-        self.system = system_prompt(native_tools)
+        self.system = system_prompt(native_tools, prompt_path)
         self.reset()
         os.makedirs(run_dir, exist_ok=True)
         self.log = open(os.path.join(run_dir, "transcript.jsonl"), "a")
@@ -194,6 +228,83 @@ class Session:
         self.record(event="step_limit")
 
 
+def install_trials(limit):
+    """Refuse a desk past the trial limit. where_is counts as the desk it will drive to."""
+    state = {"visited": []}
+    original = tools.run
+
+    def destination(name, args):
+        args = args or {}
+        if name == "where_is":
+            try:
+                graph, _missing = tools._load_scene(args.get("scene") or "")
+                obj, _why = tools._match_object(graph, args.get("object_id", ""))
+            except (OSError, ValueError):
+                return "unknown"
+            return obj.place_id if obj is not None else "unknown"
+        if name == "go_to":
+            if args.get("place"):
+                return str(args["place"])
+            if args.get("x") is not None or args.get("y") is not None:
+                return "coordinates"
+        return None
+
+    def run(name, args):
+        dest = destination(name, args)
+        visited, why = trial_decision(state["visited"], limit, dest)
+        state["visited"] = visited
+        if why:
+            return why, []
+        return original(name, args)
+
+    tools.run = run
+    return state
+
+
+def log_search(run_dir, task, visited):
+    """Append one line for this ask. Search time is from the task start until finish."""
+    t0 = t1 = None
+    finish = {}
+    transcript = os.path.join(run_dir, "transcript.jsonl")
+    if os.path.isfile(transcript):
+        with open(transcript, encoding="utf-8") as f:
+            for line in f:
+                ev = json.loads(line)
+                if ev.get("event") == "task" and t0 is None:
+                    t0 = ev.get("t")
+                if ev.get("tool") == "finish":
+                    t1 = ev.get("t")
+                    finish = ev.get("args") or {}
+                elif ev.get("event") in ("step_limit", "final") and t1 is None:
+                    t1 = ev.get("t")
+    if t0 is not None and t1 is None:
+        t1 = time.time()
+    rec = {
+        "t": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "task": task,
+        "scene": os.environ.get("GO2_SCENE", ""),
+        "search_time_s": None if t0 is None or t1 is None else round(float(t1) - float(t0), 2),
+        "found": bool(finish.get("found")),
+        "place": finish.get("place", "") or "",
+        "summary": finish.get("summary", "") or "",
+        "trials": list(visited),
+        "run": run_dir,
+    }
+    with open(os.path.join(run_dir, "result.json"), "w", encoding="utf-8") as f:
+        json.dump(rec, f, indent=1)
+        f.write("\n")
+    log_path = os.environ.get("GO2_TIME_LOG")
+    if log_path:
+        os.makedirs(os.path.dirname(log_path), exist_ok=True)
+        with open(log_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+    print(f"[time] search_time_s={rec['search_time_s']} found={rec['found']} "
+          f"place={rec['place'] or '-'} trials={','.join(rec['trials']) or '-'}", flush=True)
+    if log_path:
+        print(f"[time] {log_path}", flush=True)
+    return rec
+
+
 def main():
     backend = os.environ.get("QWEN_BACKEND", "local")
     model = os.environ.get("QWEN_MODEL") or ("gpt-4o" if backend == "openai" else "Qwen/Qwen3-VL-8B-Instruct")
@@ -210,6 +321,12 @@ def main():
     ap.add_argument("--runs", default=os.path.join(HERE, "runs"))
     a = ap.parse_args()
 
+    trials = int(os.environ.get("GO2_TRIALS", "0") or "0")
+    trial_state = install_trials(trials) if trials else {"visited": []}
+    prompt = os.environ.get("GO2_PROMPT") or None
+    if os.environ.get("GO2_BASELINE") == "1" and not prompt:
+        prompt = os.path.join(HERE, "search_prompt.md")
+
     if not tools.console_up():
         sys.exit(f"The console isn't running at {tools.CONSOLE}: start it with ./start_console.sh")
     if a.backend == "openai" and "api.openai.com" in (a.url or "") and not os.environ.get("GO2_AGENT_NAME"):
@@ -217,11 +334,25 @@ def main():
     from vlm import make_backend
     vlm = make_backend(a.backend, a.model, a.url, a.device, a.max_new_tokens, tools=openai_tools())
     run_dir = os.path.join(a.runs, time.strftime("%Y%m%d_%H%M%S"))
-    s = Session(vlm, a.max_steps, a.keep_images, run_dir, native_tools=getattr(vlm, "native_tools", False))
+    s = Session(vlm, a.max_steps, a.keep_images, run_dir, native_tools=getattr(vlm, "native_tools", False),
+                prompt_path=prompt)
     print(f"[log] {run_dir}", flush=True)
+    if os.environ.get("GO2_SCENE"):
+        print(f"[scene] {os.environ['GO2_SCENE']}", flush=True)
+    if trials:
+        print(f"[trials] {trials} desks", flush=True)
+    pending = {"task": None, "logged": True}
+
+    def finish_log(task):
+        log_search(run_dir, task, trial_state["visited"])
+        pending["logged"] = True
+
     try:
         if a.task:
-            s.run_task(" ".join(a.task))
+            text = " ".join(a.task)
+            pending = {"task": text, "logged": False}
+            s.run_task(text)
+            finish_log(text)
             return
         print("Type a task for the dog. /reset forgets the conversation, /quit exits.", flush=True)
         while True:
@@ -235,12 +366,17 @@ def main():
                 break
             if line == "/reset":
                 s.reset()
+                trial_state["visited"] = []
                 print("[memory cleared]")
                 continue
+            pending = {"task": line, "logged": False}
             s.run_task(line)
+            finish_log(line)
     except KeyboardInterrupt:
         print("\n[interrupted: stopping the dog]", flush=True)
     finally:
+        if pending["task"] and not pending["logged"]:
+            finish_log(pending["task"])
         tools.stop()
         tools.release_control()
 

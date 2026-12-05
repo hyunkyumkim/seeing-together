@@ -23,9 +23,9 @@
     "yaw_deg": -18.0
    },
    "navigation_goal": {
-    "x": 3.716,
-    "y": 0.625,
-    "yaw_deg": -18.0
+    "x": 3.271,
+    "y": 0.352,
+    "yaw_deg": -13.1
    },
    "region": [
     [
@@ -59,9 +59,9 @@
     "yaw_deg": -82.1
    },
    "navigation_goal": {
-    "x": 0.386,
-    "y": -0.711,
-    "yaw_deg": -82.1
+    "x": 0.541,
+    "y": -0.033,
+    "yaw_deg": -56.0
    },
    "region": [
     [
@@ -83,7 +83,7 @@
    ],
    "object_ids": [
     "red_box",
-    "macbook"
+    "white_bottle"
    ]
   },
   "desk_kang": {
@@ -95,9 +95,9 @@
     "yaw_deg": 90.5
    },
    "navigation_goal": {
-    "x": 4.504,
-    "y": 1.92,
-    "yaw_deg": 90.5
+    "x": 4.171,
+    "y": 1.25,
+    "yaw_deg": 117.7
    },
    "region": [
     [
@@ -130,9 +130,9 @@
     "yaw_deg": -79.3
    },
    "navigation_goal": {
-    "x": 1.54,
-    "y": 3.172,
-    "yaw_deg": -79.3
+    "x": 0.618,
+    "y": 3.469,
+    "yaw_deg": -41.5
    },
    "region": [
     [
@@ -188,10 +188,10 @@
    "status": "unknown",
    "observation_ids": []
   },
-  "macbook": {
-   "object_id": "macbook",
-   "category": "computer",
-   "name": "macbook computer",
+  "white_bottle": {
+   "object_id": "white_bottle",
+   "category": "bottle",
+   "name": "white bottle",
    "pose_3d": null,
    "place_id": "desk_oliver",
    "last_seen": 0.0,

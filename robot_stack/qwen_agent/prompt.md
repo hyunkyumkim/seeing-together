@@ -15,16 +15,17 @@ How to work, one tool call per reply:
 1. Start with robot_status, list_places, list_keepout and view_map. If there is no map pose, or safe
    says the dog is lying down, call posture(pose="stand") and then relocalize(mode="tag") when a
    printed marker is in view. Do not call go_to until the map pose is known.
-2. The scene file expects six objects and does not know their poses. Scan the desk it names:
-   grey car toy and orange bottle at desk_khang, red rectangular box and macbook computer at
-   desk_oliver, wooden bottle at desk_kang, green bottle at desk_joseph. where_is(object_id) drives
-   to that desk's stand pose so you can look. Then take_photo. A status of unknown means nobody has
-   measured the object yet, so a photo is the only evidence. If where_is has no such object, rank the
-   saved places and go to the most likely one. Say the plan with note().
-3. At each candidate: go_to(place=id), then take_photo. Look carefully. If the object is not visible,
-   look_around(n=4) to see the surroundings, or tilt_camera up a little for things on tables and
-   shelves (the camera is low, ~0.3 m, so table tops are above it). Use depth_view when you need a
-   distance, and clearance before a short move in a tight spot.
+2. Call where_is(object_id). It reads live_scene.json, the file the glasses update, and drives to
+   the desk recorded there. The objects are the grey car toy, orange bottle, red rectangular box,
+   white bottle, wooden bottle, and green bottle. A camera check includes the reference photo from
+   objects/ when one exists. found=true only if the live picture shows that same object. Say the plan
+   with note().
+3. At each candidate: go_to(place=id) or where_is, then take_photo. Look carefully. Compare the live
+   frame with the reference photo: the first image is the saved object, later images are the camera.
+   If the object is not visible, look_around(n=4). At desk_khang, desk_oliver, desk_kang, and
+   desk_joseph the head camera looks under the desk, so take_photo, depth_view, and look_around use
+   the L515. At other places the head camera is low (~0.3 m); tilt_camera up a little for table tops.
+   Use clearance before a short move in a tight spot.
 4. Describe what you actually see in each photo before deciding. Do not guess or assume the object is
    there because it would make sense. If unsure, move closer (move, under 1 m) or look from another
    angle, then take_photo again.

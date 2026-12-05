@@ -19,7 +19,7 @@ EXPECTED = (
     ("grey_car", "toy", "grey car toy", "desk_khang"),
     ("orange_bottle", "bottle", "orange bottle", "desk_khang"),
     ("red_box", "box", "red rectangular box", "desk_oliver"),
-    ("macbook", "computer", "macbook computer", "desk_oliver"),
+    ("white_bottle", "bottle", "white bottle", "desk_oliver"),
     ("wooden_bottle", "bottle", "wooden bottle", "desk_kang"),
     ("green_bottle", "bottle", "green bottle", "desk_joseph"),
 )
