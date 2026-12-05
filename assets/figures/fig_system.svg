@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1010" viewBox="0 0 1440 1010" font-family="Lato, 'Liberation Sans', Arial, sans-serif"><defs><marker id="mk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#5F6B7A"/></marker><marker id="mh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#C27803"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#1F6FB2"/></marker><marker id="mm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#7A4EAB"/></marker><marker id="ma" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#138A63"/></marker><marker id="mg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#A0A8B4"/></marker></defs><rect width="1440" height="1010" fill="#fff"/>
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1E2430" flood-opacity="0.10"/></filter></defs><rect x="10.0" y="10.0" width="206.0" height="424.0" rx="16" fill="#FDF3E1" stroke="none" stroke-width="0"/>
+<rect x="10.0" y="446.0" width="206.0" height="412.0" rx="16" fill="#E7F0F9" stroke="none" stroke-width="0"/>
+<rect x="228.0" y="10.0" width="984.0" height="848.0" rx="16" fill="#F6F7F9" stroke="#D5DBE3" stroke-width="1.4"/>
+<rect x="1224.0" y="10.0" width="206.0" height="848.0" rx="16" fill="#F3F4F6" stroke="none" stroke-width="0"/>
+<text x="113.0" y="38.0" font-size="15" fill="#C27803" font-weight="800" text-anchor="middle" letter-spacing="2">GLASSES</text>
+<text x="113.0" y="474.0" font-size="15" fill="#1F6FB2" font-weight="800" text-anchor="middle" letter-spacing="2">ROBOT</text>
+<text x="720.0" y="38.0" font-size="15" fill="#5F6B7A" font-weight="800" text-anchor="middle" letter-spacing="2">LAPTOP HUB  ·  all positions in one map frame</text>
+<text x="1327.0" y="38.0" font-size="15" fill="#475569" font-weight="800" text-anchor="middle" letter-spacing="2">PEOPLE</text>
+<g fill="none" stroke="#1E2430" stroke-width="2.8" stroke-linejoin="round"><rect x="63.6" y="61.8" width="43.7" height="28.5" rx="10.4" fill="#fff"/><rect x="118.7" y="61.8" width="43.7" height="28.5" rx="10.4" fill="#fff"/><path d="M107.3,71.2 Q113.0,64.6 118.7,71.2"/><path d="M63.6,68.4 L48.4,64.6"/><path d="M162.4,68.4 L177.6,64.6"/></g><circle cx="157.6" cy="66.5" r="4.3" fill="#C27803"/>
+<text x="113.0" y="122.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="middle">RayNeo X3 Pro</text>
+<text x="113.0" y="140.0" font-size="13" fill="#5F6B7A" font-weight="600" text-anchor="middle">Android app (Kotlin)</text>
+<rect x="22.0" y="152.0" width="182.0" height="108.0" rx="10" fill="#fff" stroke="#EBD9B7" stroke-width="1.2"/>
+<circle cx="36" cy="169.4" r="2.6" fill="#C27803"/><text x="46.0" y="174.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">Camera2 → JPEG</text>
+<text x="46.0" y="193.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">640×480 at 30 fps</text>
+<circle cx="36" cy="207.4" r="2.6" fill="#C27803"/><text x="46.0" y="212.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">IMU ≈110 Hz</text>
+<text x="46.0" y="231.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">accel + gyro</text>
+<text x="22.0" y="282.0" font-size="13" fill="#5F6B7A" font-weight="700" text-anchor="start">Wi-Fi, measured:</text>
+<text x="22.0" y="300.0" font-size="13" fill="#1E2430" font-weight="400" text-anchor="start">latency 106 / 133 ms</text>
+<text x="22.0" y="316.0" font-size="13" fill="#1E2430" font-weight="400" text-anchor="start">(median / p95), 0.8% dropped</text>
+<text x="22.0" y="334.0" font-size="13" fill="#1E2430" font-weight="400" text-anchor="start">calibration RMS 0.27 px</text>
+<g transform="rotate(0 37.0 365.0)"><rect x="22.0" y="350.0" width="30.0" height="30.0" fill="#fff" stroke="#9aa3ae" stroke-width="0.8"/><rect x="25.0" y="353.0" width="24.0" height="24.0" fill="#111"/><rect x="28.00" y="356.00" width="3.30" height="3.30" fill="#fff"/><rect x="34.00" y="356.00" width="3.30" height="3.30" fill="#fff"/><rect x="37.00" y="356.00" width="3.30" height="3.30" fill="#fff"/><rect x="31.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="40.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="43.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="28.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="31.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="37.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="43.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="34.00" y="365.00" width="3.30" height="3.30" fill="#fff"/><rect x="37.00" y="365.00" width="3.30" height="3.30" fill="#fff"/><rect x="40.00" y="365.00" width="3.30" height="3.30" fill="#fff"/><rect x="31.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="34.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="40.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="28.00" y="371.00" width="3.30" height="3.30" fill="#fff"/><rect x="31.00" y="371.00" width="3.30" height="3.30" fill="#fff"/><rect x="40.00" y="371.00" width="3.30" height="3.30" fill="#fff"/></g>
+<g transform="rotate(0 69.0 365.0)"><rect x="54.0" y="350.0" width="30.0" height="30.0" fill="#fff" stroke="#9aa3ae" stroke-width="0.8"/><rect x="57.0" y="353.0" width="24.0" height="24.0" fill="#111"/><rect x="63.00" y="356.00" width="3.30" height="3.30" fill="#fff"/><rect x="66.00" y="356.00" width="3.30" height="3.30" fill="#fff"/><rect x="72.00" y="356.00" width="3.30" height="3.30" fill="#fff"/><rect x="60.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="63.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="69.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="75.00" y="359.00" width="3.30" height="3.30" fill="#fff"/><rect x="66.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="69.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="75.00" y="362.00" width="3.30" height="3.30" fill="#fff"/><rect x="60.00" y="365.00" width="3.30" height="3.30" fill="#fff"/><rect x="63.00" y="365.00" width="3.30" height="3.30" fill="#fff"/><rect x="72.00" y="365.00" width="3.30" height="3.30" fill="#fff"/><rect x="60.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="69.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="72.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="75.00" y="368.00" width="3.30" height="3.30" fill="#fff"/><rect x="66.00" y="371.00" width="3.30" height="3.30" fill="#fff"/><rect x="72.00" y="371.00" width="3.30" height="3.30" fill="#fff"/><rect x="75.00" y="371.00" width="3.30" height="3.30" fill="#fff"/></g>
+<text x="92.0" y="362.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="start">anchors 15 cm</text>
+<text x="92.0" y="377.0" font-size="12" fill="#5F6B7A" font-weight="400" text-anchor="start">IDs 0–7, 2 per desk</text>
+<g transform="rotate(0 41.0 401.0)"><rect x="30.0" y="390.0" width="22.0" height="22.0" fill="#fff" stroke="#9aa3ae" stroke-width="0.8"/><rect x="32.2" y="392.2" width="17.6" height="17.6" fill="#111"/><rect x="34.40" y="394.40" width="2.50" height="2.50" fill="#fff"/><rect x="36.60" y="394.40" width="2.50" height="2.50" fill="#fff"/><rect x="45.40" y="394.40" width="2.50" height="2.50" fill="#fff"/><rect x="36.60" y="396.60" width="2.50" height="2.50" fill="#fff"/><rect x="38.80" y="396.60" width="2.50" height="2.50" fill="#fff"/><rect x="41.00" y="396.60" width="2.50" height="2.50" fill="#fff"/><rect x="34.40" y="398.80" width="2.50" height="2.50" fill="#fff"/><rect x="38.80" y="398.80" width="2.50" height="2.50" fill="#fff"/><rect x="43.20" y="398.80" width="2.50" height="2.50" fill="#fff"/><rect x="45.40" y="398.80" width="2.50" height="2.50" fill="#fff"/><rect x="36.60" y="401.00" width="2.50" height="2.50" fill="#fff"/><rect x="41.00" y="401.00" width="2.50" height="2.50" fill="#fff"/><rect x="43.20" y="401.00" width="2.50" height="2.50" fill="#fff"/><rect x="38.80" y="403.20" width="2.50" height="2.50" fill="#fff"/><rect x="41.00" y="403.20" width="2.50" height="2.50" fill="#fff"/><rect x="45.40" y="403.20" width="2.50" height="2.50" fill="#fff"/><rect x="36.60" y="405.40" width="2.50" height="2.50" fill="#fff"/><rect x="38.80" y="405.40" width="2.50" height="2.50" fill="#fff"/><rect x="41.00" y="405.40" width="2.50" height="2.50" fill="#fff"/></g>
+<text x="92.0" y="400.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="start">objects 10 cm</text>
+<text x="92.0" y="415.0" font-size="12" fill="#5F6B7A" font-weight="400" text-anchor="start">IDs 10–15</text>
+<path d="M53.0,536.0 L42.0,559.0 L51.0,580.0" fill="none" stroke="#1E2430" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><circle cx="51.0" cy="580.0" r="3.0" fill="#1E2430" opacity="0.45"/><path d="M48.0,536.0 L37.0,559.0 L46.0,580.0" fill="none" stroke="#1E2430" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><circle cx="46.0" cy="580.0" r="3.0" fill="#1E2430" opacity="1"/><path d="M122.0,536.0 L133.0,559.0 L124.0,580.0" fill="none" stroke="#1E2430" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><circle cx="124.0" cy="580.0" r="3.0" fill="#1E2430" opacity="0.45"/><path d="M117.0,536.0 L128.0,559.0 L119.0,580.0" fill="none" stroke="#1E2430" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><circle cx="119.0" cy="580.0" r="3.0" fill="#1E2430" opacity="1"/><path d="M39.0,518.0 L123.0,518.0 Q132.0,518.0 133.0,526.0 L133.0,533.0 Q132.0,540.0 123.0,540.0 L39.0,540.0 Q31.0,540.0 31.0,532.0 L31.0,526.0 Q31.0,518.0 39.0,518.0 Z" fill="#F4F6F9" stroke="#1E2430" stroke-width="1.2"/><path d="M123.0,515.0 L146.0,515.0 Q152.0,515.0 152.0,521.0 L152.0,534.0 Q152.0,539.0 146.0,539.0 L128.0,539.0 Z" fill="#E3E8EE" stroke="#1E2430" stroke-width="1.2"/><circle cx="148.0" cy="526.0" r="2.5" fill="#1F6FB2"/><rect x="136.0" y="538.0" width="10.0" height="6.0" rx="2.0" fill="#1E2430"/><rect x="96.0" y="505.0" width="29.0" height="13.0" rx="6.5" fill="#fff" stroke="#1E2430" stroke-width="1.0"/><circle cx="118.0" cy="511.5" r="3.5" fill="#30363F"/><circle cx="118.0" cy="511.5" r="1.5" fill="#1F6FB2"/><rect x="63.0" y="510.0" width="24.0" height="8.0" rx="1.5" fill="#C9E2C1" stroke="#1E2430" stroke-width="0.8"/>
+<text x="113.0" y="618.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="middle">Unitree Go2</text>
+<circle cx="28" cy="635.4" r="2.6" fill="#1F6FB2"/><text x="38.0" y="640.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">4D LiDAR: voxel cloud</text>
+<text x="38.0" y="658.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">in the odom frame</text>
+<circle cx="28" cy="672.4" r="2.6" fill="#1F6FB2"/><text x="38.0" y="677.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">odometry, IMU,</text>
+<text x="38.0" y="695.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">front camera</text>
+<circle cx="28" cy="709.4" r="2.6" fill="#1F6FB2"/><text x="38.0" y="714.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">WebRTC, one client</text>
+<path d="M24,740 L202,740" stroke="#C3D3E4" stroke-width="1.2"/><text x="113.0" y="764.0" font-size="16" fill="#1E2430" font-weight="800" text-anchor="middle">RealSense L515</text>
+<text x="113.0" y="780.0" font-size="13" fill="#5F6B7A" font-weight="600" text-anchor="middle">on a Raspberry Pi 4</text>
+<circle cx="28" cy="795.5" r="2.6" fill="#1F6FB2"/><text x="38.0" y="800.0" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">RGB-D over TCP</text>
+<text x="38.0" y="816.5" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">(SSH tunnel to the hub)</text>
+<circle cx="28" cy="828.5" r="2.6" fill="#1F6FB2"/><text x="38.0" y="833.0" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">sees desk tops the</text>
+<text x="38.0" y="849.5" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">head camera cannot</text>
+<path d="M1240,80 Q1240,66 1254,66 L1400,66 Q1414,66 1414,80 L1414,124 Q1414,138 1400,138 L1300,138 L1284,156 L1286,138 L1254,138 Q1240,138 1240,124 Z" fill="#fff" stroke="#C27803" stroke-width="2"/><text x="1327.0" y="98.0" font-size="16" fill="#1E2430" font-weight="600" text-anchor="middle" font-style="italic">“Where is the</text>
+<text x="1327.0" y="120.0" font-size="16" fill="#1E2430" font-weight="600" text-anchor="middle" font-style="italic">white bottle?”</text>
+<g fill="#E9ECF1" stroke="#B9C1CC" stroke-width="2"><circle cx="1327" cy="196" r="16.8"/><path d="M1296.76,243.04 Q1297.6,217.84 1327,217.0 Q1356.4,217.84 1357.24,243.04 Z"/></g><text x="1327.0" y="268.0" font-size="16" fill="#1E2430" font-weight="800" text-anchor="middle">User</text>
+<text x="1240.0" y="292.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">starts a task:</text>
+<text x="1240.0" y="311.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">find_moved.sh</text>
+<text x="1240.0" y="328.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">ask_qwen.sh</text>
+<text x="1240.0" y="345.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">ask_gpt.sh</text>
+<text x="1240.0" y="370.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">Baselines use the same</text>
+<text x="1240.0" y="386.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">agent: Robot-Only reads</text>
+<text x="1240.0" y="402.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">the initial scene only.</text>
+<g fill="#E9ECF1" stroke="#B9C1CC" stroke-width="2"><circle cx="1327" cy="510" r="16.8"/><path d="M1296.76,557.04 Q1297.6,531.84 1327,531.0 Q1356.4,531.84 1357.24,557.04 Z"/></g><text x="1327.0" y="582.0" font-size="16" fill="#1E2430" font-weight="800" text-anchor="middle">Supervisor</text>
+<rect x="1240.0" y="596.0" width="174.0" height="92.0" rx="8" fill="#fff" stroke="#475569" stroke-width="1.6"/>
+<path d="M1240,614 L1414,614" stroke="#475569" stroke-width="1"/><circle cx="1250" cy="605" r="3" fill="#FF5F57"/><circle cx="1259" cy="605" r="3" fill="#FEBC2E"/><circle cx="1268" cy="605" r="3" fill="#28C840"/><text x="1284.0" y="609.0" font-size="10" fill="#5F6B7A" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">localhost:8080</text>
+<rect x="1248.0" y="622.0" width="95.7" height="58.0" rx="4" fill="#E9EDF2" stroke="none" stroke-width="0"/>
+<path d="M1258,672 L1280,636 L1310,648" stroke="#138A63" stroke-width="2" fill="none"/><rect x="1347.9" y="626.0" width="57.4" height="24.0" rx="5" fill="#D9534F" stroke="none" stroke-width="0"/>
+<text x="1376.6" y="643.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">STOP</text>
+<rect x="1347.9" y="656.0" width="57.4" height="18.0" rx="4" fill="#EEF1F5" stroke="#475569" stroke-width="1"/>
+<text x="1376.6" y="669.0" font-size="10" fill="#1E2430" font-weight="700" text-anchor="middle">Take over</text>
+<circle cx="1244" cy="709.5" r="2.6" fill="#475569"/><text x="1254.0" y="714.0" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">Enable driving</text>
+<circle cx="1244" cy="728.5" r="2.6" fill="#475569"/><text x="1254.0" y="733.0" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">Take over / Hand back</text>
+<circle cx="1244" cy="747.5" r="2.6" fill="#475569"/><text x="1254.0" y="752.0" font-size="13.5" fill="#1E2430" font-weight="400" text-anchor="start">Set dog position</text>
+<circle cx="1244" cy="766.5" r="2.6" fill="#475569"/><text x="1254.0" y="771.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start">STOP always wins</text>
+<text x="1240.0" y="806.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="start">Drive commands accepted</text>
+<text x="1240.0" y="822.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="start">only from this machine</text>
+<text x="1240.0" y="838.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="start">and the lab subnet.</text>
+<g filter="url(#sh)"><rect x="244.0" y="56.0" width="316.0" height="384.0" rx="12" fill="#fff" stroke="#C27803" stroke-width="2"/>
+</g><path d="M256,56 L548,56 Q560,56 560,68 L560,112 L244,112 L244,68 Q244,56 256,56 Z" fill="#FDF3E1"/><path d="M244,112 L560,112" stroke="#C27803" stroke-width="1" opacity="0.5"/><circle cx="270" cy="78" r="13" fill="#C27803"/><text x="270.0" y="84.5" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="290.0" y="84.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">Glasses localization</text>
+<text x="258.0" y="103.0" font-size="13" fill="#C27803" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">glasses_memory/ · OpenCV</text>
+<rect x="256.0" y="126.0" width="292.0" height="44.0" rx="8" fill="#FFFBF3" stroke="#C27803" stroke-width="1.4"/>
+<circle cx="273" cy="148" r="10" fill="#C27803"/><text x="273.0" y="153.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">1</text>
+<text x="290.0" y="145.0" font-size="15" fill="#1E2430" font-weight="700" text-anchor="start">Receive frames</text>
+<text x="290.0" y="163.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">JPEG over TCP :5006, to grayscale</text>
+<path d="M273,170 L273,178" fill="none" stroke="#C27803" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256.0" y="177.0" width="292.0" height="44.0" rx="8" fill="#FFFBF3" stroke="#C27803" stroke-width="1.4"/>
+<circle cx="273" cy="199" r="10" fill="#C27803"/><text x="273.0" y="204.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">2</text>
+<text x="290.0" y="196.0" font-size="15" fill="#1E2430" font-weight="700" text-anchor="start">Detect AprilTags</text>
+<text x="290.0" y="214.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">tag36h11 family, cv2.aruco</text>
+<path d="M273,221 L273,229" fill="none" stroke="#C27803" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256.0" y="228.0" width="292.0" height="44.0" rx="8" fill="#FFFBF3" stroke="#C27803" stroke-width="1.4"/>
+<circle cx="273" cy="250" r="10" fill="#C27803"/><text x="273.0" y="255.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">3</text>
+<text x="290.0" y="247.0" font-size="15" fill="#1E2430" font-weight="700" text-anchor="start">Glasses pose T_MC</text>
+<text x="290.0" y="265.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">solvePnP (IPPE) on anchor corners + LM</text>
+<path d="M273,272 L273,280" fill="none" stroke="#C27803" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256.0" y="279.0" width="292.0" height="44.0" rx="8" fill="#FFFBF3" stroke="#C27803" stroke-width="1.4"/>
+<circle cx="273" cy="301" r="10" fill="#C27803"/><text x="273.0" y="306.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">4</text>
+<text x="290.0" y="298.0" font-size="15" fill="#1E2430" font-weight="700" text-anchor="start">Object position</text>
+<text x="290.0" y="316.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">p_M = T_MC · p_C from the 10 cm tag</text>
+<path d="M273,323 L273,331" fill="none" stroke="#C27803" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256.0" y="330.0" width="292.0" height="44.0" rx="8" fill="#FFFBF3" stroke="#C27803" stroke-width="1.4"/>
+<circle cx="273" cy="352" r="10" fill="#C27803"/><text x="273.0" y="357.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">5</text>
+<text x="290.0" y="349.0" font-size="15" fill="#1E2430" font-weight="700" text-anchor="start">Assign a desk</text>
+<text x="290.0" y="367.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">anchors ≤ 1 m › region › nearest ≤ 1 m</text>
+<path d="M273,374 L273,382" fill="none" stroke="#C27803" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256.0" y="381.0" width="292.0" height="44.0" rx="8" fill="#FFFBF3" stroke="#C27803" stroke-width="1.4"/>
+<circle cx="273" cy="403" r="10" fill="#C27803"/><text x="273.0" y="408.0" font-size="13" fill="#fff" font-weight="800" text-anchor="middle">6</text>
+<text x="290.0" y="400.0" font-size="15" fill="#1E2430" font-weight="700" text-anchor="start">Confirm, then write</text>
+<text x="290.0" y="418.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">5 agreeing frames · ≤ 1 obs/s per object</text>
+<g filter="url(#sh)"><rect x="574.0" y="56.0" width="300.0" height="384.0" rx="12" fill="#fff" stroke="#7A4EAB" stroke-width="2"/>
+</g><path d="M586,56 L862,56 Q874,56 874,68 L874,112 L574,112 L574,68 Q574,56 586,56 Z" fill="#F2ECF9"/><path d="M574,112 L874,112" stroke="#7A4EAB" stroke-width="1" opacity="0.5"/><circle cx="600" cy="78" r="13" fill="#7A4EAB"/><text x="600.0" y="84.5" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="620.0" y="84.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">Shared scene graph</text>
+<text x="588.0" y="103.0" font-size="13" fill="#7A4EAB" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">memory_unmerge/ · SceneGraphManager</text>
+<rect x="586.0" y="126.0" width="276.0" height="62.0" rx="8" fill="#fff" stroke="#7A4EAB" stroke-width="1.4"/>
+<rect x="586.0" y="126.0" width="6.0" height="62.0" rx="3" fill="#7A4EAB" stroke="none" stroke-width="0"/>
+<text x="602.0" y="147.0" font-size="15" fill="#7A4EAB" font-weight="800" text-anchor="start">Place</text>
+<text x="653.0" y="147.0" font-size="13" fill="#5F6B7A" font-weight="700" text-anchor="start">×17</text>
+<text x="602.0" y="164.0" font-size="12.5" fill="#1E2430" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">pose · navigation_goal</text>
+<text x="602.0" y="180.0" font-size="12.5" fill="#1E2430" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">region · object_ids</text>
+<path d="M724.0,188 L724.0,198" fill="none" stroke="#7A4EAB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mm)"/>
+<rect x="586.0" y="198.0" width="276.0" height="62.0" rx="8" fill="#fff" stroke="#7A4EAB" stroke-width="1.4"/>
+<rect x="586.0" y="198.0" width="6.0" height="62.0" rx="3" fill="#7A4EAB" stroke="none" stroke-width="0"/>
+<text x="602.0" y="219.0" font-size="15" fill="#7A4EAB" font-weight="800" text-anchor="start">Object</text>
+<text x="602.0" y="236.0" font-size="12.5" fill="#1E2430" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">place_id · last_seen</text>
+<text x="602.0" y="252.0" font-size="12.5" fill="#1E2430" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">observed|unknown|missing</text>
+<path d="M724.0,260 L724.0,270" fill="none" stroke="#7A4EAB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mm)"/>
+<rect x="586.0" y="270.0" width="276.0" height="62.0" rx="8" fill="#fff" stroke="#7A4EAB" stroke-width="1.4"/>
+<rect x="586.0" y="270.0" width="6.0" height="62.0" rx="3" fill="#7A4EAB" stroke="none" stroke-width="0"/>
+<text x="602.0" y="291.0" font-size="15" fill="#7A4EAB" font-weight="800" text-anchor="start">Observation</text>
+<text x="602.0" y="308.0" font-size="12.5" fill="#1E2430" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">observer_id · timestamp</text>
+<text x="602.0" y="324.0" font-size="12.5" fill="#1E2430" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">observed_pose · source</text>
+<rect x="586.0" y="345.0" width="131.0" height="22.0" rx="11.0" fill="#F2ECF9" stroke="#7A4EAB" stroke-width="1.1"/>
+<text x="651.5" y="361.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">add_observation</text>
+<rect x="722.0" y="345.0" width="99.8" height="22.0" rx="11.0" fill="#F2ECF9" stroke="#7A4EAB" stroke-width="1.1"/>
+<text x="771.9" y="361.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">move_object</text>
+<rect x="586.0" y="370.0" width="76.4" height="22.0" rx="11.0" fill="#F2ECF9" stroke="#7A4EAB" stroke-width="1.1"/>
+<text x="624.2" y="386.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">where_is</text>
+<rect x="667.4" y="370.0" width="138.8" height="22.0" rx="11.0" fill="#F2ECF9" stroke="#7A4EAB" stroke-width="1.1"/>
+<text x="736.8" y="386.0" font-size="13" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">goal_for_planner</text>
+<text x="586.0" y="413.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">Saved as live_scene.json via .tmp +</text>
+<text x="586.0" y="430.0" font-size="13" fill="#5F6B7A" font-weight="400" text-anchor="start">rename: no reader sees half a file</text>
+<g filter="url(#sh)"><rect x="888.0" y="56.0" width="308.0" height="384.0" rx="12" fill="#fff" stroke="#138A63" stroke-width="2"/>
+</g><path d="M900,56 L1184,56 Q1196,56 1196,68 L1196,112 L888,112 L888,68 Q888,56 900,56 Z" fill="#E3F4EC"/><path d="M888,112 L1196,112" stroke="#138A63" stroke-width="1" opacity="0.5"/><circle cx="914" cy="78" r="13" fill="#138A63"/><text x="914.0" y="84.5" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="934.0" y="84.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">VLM agent</text>
+<text x="902.0" y="103.0" font-size="13" fill="#138A63" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">qwen_agent/ · transformers</text>
+<circle cx="906" cy="133.2" r="2.6" fill="#138A63"/><text x="916.0" y="138.0" font-size="14.5" fill="#1E2430" font-weight="700" text-anchor="start">Qwen3-VL-8B-Instruct, local GPU</text>
+<text x="916.0" y="157.5" font-size="14.5" fill="#1E2430" font-weight="400" text-anchor="start">≤ 640 visual tokens per photo</text>
+<circle cx="906" cy="172.2" r="2.6" fill="#138A63"/><text x="916.0" y="177.0" font-size="14.5" fill="#1E2430" font-weight="700" text-anchor="start">or GPT-4o, native function calls</text>
+<circle cx="906" cy="191.7" r="2.6" fill="#138A63"/><text x="916.0" y="196.5" font-size="14.5" fill="#1E2430" font-weight="400" text-anchor="start">One tool call per turn; the reply</text>
+<text x="916.0" y="216.0" font-size="14.5" fill="#1E2430" font-weight="400" text-anchor="start">comes back as text + photos</text>
+<text x="902.0" y="266.0" font-size="13" fill="#5F6B7A" font-weight="700" text-anchor="start">20 tools, including:</text>
+<rect x="902.0" y="274.0" width="71.6" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="937.8" y="289.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">where_is</text>
+<rect x="978.6" y="274.0" width="50.0" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1003.6" y="289.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">go_to</text>
+<rect x="1033.6" y="274.0" width="86.0" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1076.6" y="289.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">take_photo</text>
+<rect x="902.0" y="298.0" width="93.2" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="948.6" y="313.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">look_around</text>
+<rect x="1000.2" y="298.0" width="86.0" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1043.2" y="313.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">depth_view</text>
+<rect x="1091.2" y="298.0" width="42.8" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1112.6" y="313.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">move</text>
+<rect x="1139.0" y="298.0" width="42.8" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1160.4" y="313.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">turn</text>
+<rect x="902.0" y="322.0" width="86.0" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="945.0" y="337.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">relocalize</text>
+<rect x="993.0" y="322.0" width="42.8" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1014.4" y="337.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">note</text>
+<rect x="1040.8" y="322.0" width="57.2" height="21.0" rx="10.5" fill="#E3F4EC" stroke="#138A63" stroke-width="1.1"/>
+<text x="1069.4" y="337.0" font-size="12" fill="#1E2430" font-weight="700" text-anchor="middle" font-family="'Liberation Mono', monospace">finish</text>
+<circle cx="906" cy="359.4" r="2.6" fill="#138A63"/><text x="916.0" y="364.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">find_moved: ≤ 2 desks</text>
+<text x="916.0" y="382.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">memory desk, then original desk</text>
+<text x="916.0" y="401.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">match vs. reference photo</text>
+<circle cx="906" cy="414.9" r="2.6" fill="#138A63"/><text x="916.0" y="419.5" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">runs/&lt;time&gt;/transcript.jsonl</text>
+<rect x="240.0" y="458.0" width="964.0" height="392.0" rx="14" fill="#fff" stroke="#9FB6CF" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="256.0" y="484.0" font-size="15" fill="#1F6FB2" font-weight="800" text-anchor="start" letter-spacing="1">DOCKER  ·  ROS 2 Humble container</text>
+<g filter="url(#sh)"><rect x="256.0" y="498.0" width="222.0" height="340.0" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+</g><path d="M268,498 L466,498 Q478,498 478,510 L478,554 L256,554 L256,510 Q256,498 268,498 Z" fill="#E7F0F9"/><path d="M256,554 L478,554" stroke="#1F6FB2" stroke-width="1" opacity="0.5"/><text x="270.0" y="526.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">Sensor bridges</text>
+<text x="270.0" y="545.0" font-size="13" fill="#1F6FB2" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">go2_driver_node · l515</text>
+<circle cx="272" cy="575.2" r="2.6" fill="#1F6FB2"/><text x="282.0" y="580.0" font-size="14.5" fill="#1E2430" font-weight="700" text-anchor="start">Go2: WebRTC ⇄ ROS 2</text>
+<text x="282.0" y="602.0" font-size="12.5" fill="#1E2430" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">/point_cloud2</text>
+<text x="282.0" y="620.0" font-size="12.5" fill="#1E2430" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">/odom</text>
+<text x="282.0" y="638.0" font-size="12.5" fill="#1E2430" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">/imu</text>
+<text x="282.0" y="656.0" font-size="12.5" fill="#1E2430" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">/camera/image_raw</text>
+<text x="282.0" y="674.0" font-size="12.5" fill="#1E2430" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">/joint_states</text>
+<text x="282.0" y="692.0" font-size="12.5" fill="#1E2430" font-weight="600" text-anchor="start" font-family="'Liberation Mono', monospace">/cmd_vel  (in)</text>
+<circle cx="272" cy="725.4" r="2.6" fill="#1F6FB2"/><text x="282.0" y="730.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">L515 receiver</text>
+<text x="282.0" y="749.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">TCP frames → RGB-D +</text>
+<text x="282.0" y="768.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">PointCloud2 (stride 2)</text>
+<text x="282.0" y="787.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">live page :8081</text>
+<g filter="url(#sh)"><rect x="494.0" y="498.0" width="222.0" height="340.0" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+</g><path d="M506,498 L704,498 Q716,498 716,510 L716,554 L494,554 L494,510 Q494,498 506,498 Z" fill="#E7F0F9"/><path d="M494,554 L716,554" stroke="#1F6FB2" stroke-width="1" opacity="0.5"/><circle cx="520" cy="520" r="13" fill="#1F6FB2"/><text x="520.0" y="526.5" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="540.0" y="526.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">LiDAR mapping</text>
+<text x="508.0" y="545.0" font-size="13" fill="#1F6FB2" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">go2_mapper.py</text>
+<circle cx="510" cy="575.4" r="2.6" fill="#1F6FB2"/><text x="520.0" y="580.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">5 cm grid, 50 m square</text>
+<circle cx="510" cy="595.9" r="2.6" fill="#1F6FB2"/><text x="520.0" y="600.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Height bands (m):</text>
+<text x="520.0" y="621.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">0.2–0.6 obstacles</text>
+<text x="520.0" y="641.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">0.6–1.2 desk tops</text>
+<text x="520.0" y="662.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">1.2–2.2 shelves</text>
+<circle cx="510" cy="677.9" r="2.6" fill="#1F6FB2"/><text x="520.0" y="682.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Cell score ±5, occupied ≥ 2</text>
+<circle cx="510" cy="698.4" r="2.6" fill="#1F6FB2"/><text x="520.0" y="703.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">odom → map line-up:</text>
+<text x="520.0" y="723.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">rotation search + FFT</text>
+<circle cx="510" cy="739.4" r="2.6" fill="#1F6FB2"/><text x="520.0" y="744.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Drift tracking ±20 cm, ±2°</text>
+<circle cx="510" cy="759.9" r="2.6" fill="#1F6FB2"/><text x="520.0" y="764.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">ArUco marker re-anchor</text>
+<circle cx="510" cy="780.4" r="2.6" fill="#1F6FB2"/><text x="520.0" y="785.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">17 places + stand poses</text>
+<g filter="url(#sh)"><rect x="732.0" y="498.0" width="222.0" height="340.0" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+</g><path d="M744,498 L942,498 Q954,498 954,510 L954,554 L732,554 L732,510 Q732,498 744,498 Z" fill="#E7F0F9"/><path d="M732,554 L954,554" stroke="#1F6FB2" stroke-width="1" opacity="0.5"/><circle cx="758" cy="520" r="13" fill="#1F6FB2"/><text x="758.0" y="526.5" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="778.0" y="526.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">Navigation</text>
+<text x="746.0" y="545.0" font-size="13" fill="#1F6FB2" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">go2_nav.py</text>
+<circle cx="748" cy="575.4" r="2.6" fill="#1F6FB2"/><text x="758.0" y="580.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">A* on a 10 cm grid</text>
+<circle cx="748" cy="595.9" r="2.6" fill="#1F6FB2"/><text x="758.0" y="600.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Clearance 0.28 m</text>
+<text x="758.0" y="621.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">(fallback 0.20, 0.12 m)</text>
+<circle cx="748" cy="636.9" r="2.6" fill="#1F6FB2"/><text x="758.0" y="641.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Prefer ≥ 0.6 m from walls</text>
+<circle cx="748" cy="657.4" r="2.6" fill="#1F6FB2"/><text x="758.0" y="662.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Straight legs ≤ 2.5 m</text>
+<circle cx="748" cy="677.9" r="2.6" fill="#1F6FB2"/><text x="758.0" y="682.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Live LiDAR overrides the</text>
+<text x="758.0" y="703.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">saved map within 1.2 m</text>
+<circle cx="748" cy="718.9" r="2.6" fill="#1F6FB2"/><text x="758.0" y="723.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Bumped obstacles block</text>
+<text x="758.0" y="744.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">for 120 s, then re-plan</text>
+<circle cx="748" cy="759.9" r="2.6" fill="#1F6FB2"/><text x="758.0" y="764.5" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">Goal = desk stand pose,</text>
+<circle cx="748" cy="780.4" r="2.6" fill="#1F6FB2"/><text x="758.0" y="785.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">  not the object</text>
+<g filter="url(#sh)"><rect x="970.0" y="498.0" width="222.0" height="340.0" rx="12" fill="#fff" stroke="#475569" stroke-width="2"/>
+</g><path d="M982,498 L1180,498 Q1192,498 1192,510 L1192,554 L970,554 L970,510 Q970,498 982,498 Z" fill="#EEF1F5"/><path d="M970,554 L1192,554" stroke="#475569" stroke-width="1" opacity="0.5"/><text x="984.0" y="526.0" font-size="18" fill="#1E2430" font-weight="800" text-anchor="start">Console + agent API</text>
+<text x="984.0" y="545.0" font-size="13" fill="#475569" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">go2_dashboard · go2_agent</text>
+<circle cx="986" cy="575.4" r="2.6" fill="#475569"/><text x="996.0" y="580.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">HTTP :8080</text>
+<circle cx="986" cy="595.9" r="2.6" fill="#475569"/><text x="996.0" y="600.5" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="start" font-family="'Liberation Mono', monospace">POST /agent/&lt;tool&gt;</text>
+<circle cx="986" cy="616.4" r="2.6" fill="#475569"/><text x="996.0" y="621.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Blocking: returns when the</text>
+<text x="996.0" y="641.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">motion ends or is stopped</text>
+<circle cx="986" cy="657.4" r="2.6" fill="#475569"/><text x="996.0" y="662.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">One agent claim, 60 s lease</text>
+<circle cx="986" cy="677.9" r="2.6" fill="#475569"/><text x="996.0" y="682.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Refuses if fallen or</text>
+<text x="996.0" y="703.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">sensors are stale</text>
+<circle cx="986" cy="718.9" r="2.6" fill="#475569"/><text x="996.0" y="723.5" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">Keeps every photo</text>
+<text x="996.0" y="744.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="start">the agent saw</text>
+<circle cx="986" cy="759.9" r="2.6" fill="#475569"/><text x="996.0" y="764.5" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">A person always wins:</text>
+<circle cx="986" cy="780.4" r="2.6" fill="#475569"/><text x="996.0" y="785.0" font-size="14" fill="#1E2430" font-weight="700" text-anchor="start">  driving aborts the agent</text>
+<path d="M204,186 L240,186" fill="none" stroke="#C27803" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mh)"/>
+<rect x="193.0" y="161.5" width="58.0" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="222.0" y="174.0" font-size="11.5" fill="#C27803" font-weight="700" text-anchor="middle">JPEG/TCP</text>
+<path d="M204,232 L240,232" fill="none" stroke="#C27803" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#mh)"/>
+<rect x="195.9" y="241.5" width="52.2" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="222.0" y="254.0" font-size="11.5" fill="#C27803" font-weight="700" text-anchor="middle">IMU/UDP</text>
+<path d="M562,246 L570,246" fill="none" stroke="#C27803" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mh)"/>
+<rect x="549.5" y="221.5" width="35.0" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="567.0" y="234.0" font-size="11.5" fill="#C27803" font-weight="700" text-anchor="middle">move</text>
+<path d="M876,246 L884,246" fill="none" stroke="#7A4EAB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mm)"/>
+<rect x="863.5" y="221.5" width="35.0" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="881.0" y="234.0" font-size="11.5" fill="#7A4EAB" font-weight="700" text-anchor="middle">read</text>
+<path d="M1238,186 L1200,186" fill="none" stroke="#C27803" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#mh)"/>
+<rect x="1199.5" y="161.5" width="35.0" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="1217.0" y="174.0" font-size="11.5" fill="#C27803" font-weight="700" text-anchor="middle">task</text>
+<path d="M1050,442 L1050,494" fill="none" stroke="#138A63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma)"/>
+<rect x="976.0" y="461.0" width="66.0" height="20.0" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="1042.0" y="474.0" font-size="12" fill="#138A63" font-weight="700" text-anchor="end">tool call</text>
+<path d="M1110,496 L1110,444" fill="none" stroke="#138A63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#ma)"/>
+<rect x="1112.0" y="461.0" width="90.0" height="20.0" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="1118.0" y="474.0" font-size="12" fill="#138A63" font-weight="700" text-anchor="start">text + photos</text>
+<path d="M1238,648 L1196,648" fill="none" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mk)"/>
+<rect x="1188.9" y="623.5" width="52.2" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="1215.0" y="636.0" font-size="11.5" fill="#475569" font-weight="700" text-anchor="middle">browser</text>
+<path d="M968,628 L958,628" fill="none" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mk)"/>
+<rect x="941.6" y="605.5" width="40.8" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="962.0" y="618.0" font-size="11.5" fill="#475569" font-weight="700" text-anchor="middle">go_to</text>
+<path d="M718,708 L728,708" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mr)"/>
+<rect x="706.5" y="685.5" width="35.0" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="724.0" y="698.0" font-size="11.5" fill="#1F6FB2" font-weight="700" text-anchor="middle">grid</text>
+<path d="M480,628 L490,628" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mr)"/>
+<rect x="465.6" y="605.5" width="40.8" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="486.0" y="618.0" font-size="11.5" fill="#1F6FB2" font-weight="700" text-anchor="middle">cloud</text>
+<path d="M843.0,840 L843.0,852 L367.0,852 L367.0,844" fill="none" stroke="#1F6FB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mr)"/>
+<rect x="550.1" y="845.5" width="109.8" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="605.0" y="858.0" font-size="11.5" fill="#1F6FB2" font-weight="700" text-anchor="middle">velocity commands</text>
+<path d="M634,496 L634,444" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mr)"/>
+<rect x="636.0" y="461.0" width="48.0" height="20.0" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="642.0" y="474.0" font-size="12" fill="#1F6FB2" font-weight="700" text-anchor="start">places</text>
+<path d="M206,568 L250,568" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#mr)" marker-end="url(#mr)"/>
+<rect x="206.8" y="545.5" width="46.5" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="230.0" y="558.0" font-size="11.5" fill="#1F6FB2" font-weight="700" text-anchor="middle">WebRTC</text>
+<path d="M206,766 L252,766" fill="none" stroke="#1F6FB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mr)"/>
+<rect x="215.4" y="743.5" width="29.2" height="19.5" rx="4" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="230.0" y="756.0" font-size="11.5" fill="#1F6FB2" font-weight="700" text-anchor="middle">TCP</text>
+<rect x="10.0" y="872.0" width="1420.0" height="128.0" rx="14" fill="#fff" stroke="#D5DBE3" stroke-width="1.4"/>
+<text x="28.0" y="900.0" font-size="14" fill="#5F6B7A" font-weight="800" text-anchor="start" letter-spacing="1.5">SHARED FILES</text>
+<rect x="28.0" y="910.0" width="278.0" height="34.0" rx="8" fill="#fff" stroke="#C27803" stroke-width="1.4"/>
+<rect x="28" y="910" width="6" height="34" rx="3" fill="#C27803"/><text x="44.0" y="932.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">tag_map.json</text>
+<text x="298.0" y="932.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="end">anchor poses in map</text>
+<rect x="318.0" y="910.0" width="278.0" height="34.0" rx="8" fill="#fff" stroke="#C27803" stroke-width="1.4"/>
+<rect x="318" y="910" width="6" height="34" rx="3" fill="#C27803"/><text x="334.0" y="932.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">camera.json</text>
+<text x="588.0" y="932.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="end">glasses intrinsics</text>
+<rect x="608.0" y="910.0" width="278.0" height="34.0" rx="8" fill="#fff" stroke="#1F6FB2" stroke-width="1.4"/>
+<rect x="608" y="910" width="6" height="34" rx="3" fill="#1F6FB2"/><text x="624.0" y="932.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">lab.grid.npz</text>
+<text x="878.0" y="932.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="end">5 cm occupancy</text>
+<rect x="28.0" y="954.0" width="278.0" height="34.0" rx="8" fill="#fff" stroke="#1F6FB2" stroke-width="1.4"/>
+<rect x="28" y="954" width="6" height="34" rx="3" fill="#1F6FB2"/><text x="44.0" y="976.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">lab.places.json</text>
+<text x="298.0" y="976.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="end">17 places, photos</text>
+<rect x="318.0" y="954.0" width="278.0" height="34.0" rx="8" fill="#fff" stroke="#7A4EAB" stroke-width="1.4"/>
+<rect x="318" y="954" width="6" height="34" rx="3" fill="#7A4EAB"/><text x="334.0" y="976.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">live_scene.json</text>
+<text x="588.0" y="976.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="end">scene graph</text>
+<rect x="608.0" y="954.0" width="278.0" height="34.0" rx="8" fill="#fff" stroke="#138A63" stroke-width="1.4"/>
+<rect x="608" y="954" width="6" height="34" rx="3" fill="#138A63"/><text x="624.0" y="976.0" font-size="13.5" fill="#1E2430" font-weight="700" text-anchor="start" font-family="'Liberation Mono', monospace">objects/*.jpg</text>
+<text x="878.0" y="976.0" font-size="12.5" fill="#5F6B7A" font-weight="400" text-anchor="end">reference photos</text>
+<path d="M902,886 L902,986" stroke="#E1E5EB" stroke-width="1.4"/><text x="920.0" y="900.0" font-size="14" fill="#5F6B7A" font-weight="800" text-anchor="start" letter-spacing="1.5">COORDINATE FRAMES</text>
+<circle cx="950" cy="950" r="19" fill="#fff" stroke="#C27803" stroke-width="2.2"/><text x="950.0" y="957.0" font-size="18" fill="#C27803" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="middle"><tspan>{</tspan><tspan font-style="italic">C</tspan><tspan>}</tspan></text>
+<text x="950.0" y="988.0" font-size="12.5" fill="#5F6B7A" font-weight="600" text-anchor="middle">glasses cam</text>
+<circle cx="1080" cy="950" r="19" fill="#fff" stroke="#C27803" stroke-width="2.2"/><text x="1080.0" y="957.0" font-size="18" fill="#C27803" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="middle"><tspan>{</tspan><tspan font-style="italic">A</tspan><tspan>}</tspan></text>
+<text x="1080.0" y="988.0" font-size="12.5" fill="#5F6B7A" font-weight="600" text-anchor="middle">anchor tag</text>
+<circle cx="1210" cy="950" r="19" fill="#fff" stroke="#7A4EAB" stroke-width="2.2"/><text x="1210.0" y="957.0" font-size="18" fill="#7A4EAB" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="middle"><tspan>{</tspan><tspan font-style="italic">M</tspan><tspan>}</tspan></text>
+<text x="1210.0" y="988.0" font-size="12.5" fill="#5F6B7A" font-weight="600" text-anchor="middle">LiDAR map</text>
+<circle cx="1340" cy="950" r="19" fill="#fff" stroke="#1F6FB2" stroke-width="2.2"/><text x="1340.0" y="957.0" font-size="18" fill="#1F6FB2" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="middle"><tspan>{</tspan><tspan font-style="italic">O</tspan><tspan>}</tspan></text>
+<text x="1340.0" y="988.0" font-size="12.5" fill="#5F6B7A" font-weight="600" text-anchor="middle">Go2 odom</text>
+<path d="M971,950 L1057,950" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mh)"/>
+<text x="1015.0" y="940.0" font-size="12.5" fill="#C27803" font-weight="700" text-anchor="middle">PnP</text>
+<path d="M1101,950 L1187,950" fill="none" stroke="#C27803" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mh)"/>
+<text x="1145.0" y="940.0" font-size="12.5" fill="#C27803" font-weight="700" text-anchor="middle">surveyed</text>
+<path d="M1319,950 L1233,950" fill="none" stroke="#1F6FB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mr)"/>
+<text x="1275.0" y="940.0" font-size="12.5" fill="#1F6FB2" font-weight="700" text-anchor="middle">line-up</text>
+<text x="1210.0" y="924.0" font-size="1" fill="#1E2430" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="start"></text>
+</svg>

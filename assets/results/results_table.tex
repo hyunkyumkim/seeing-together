@@ -1,0 +1,41 @@
+% Requires \usepackage{booktabs} and \usepackage{multirow}
+\begin{table}[t]
+\centering
+\caption{Object retrieval and relocation: robot-only search with a static scene graph vs.\ Seeing-Together (ours). Success rate (SR) is per object question; search time is mean $\pm$ std over all questions (seconds). Easy: relocate 1 object to 1 location (6 tasks). Hard: relocate 2--3 objects/places (8 tasks, 12 object questions).}
+\label{tab:retrieval_relocation}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l c cc cc}
+\toprule
+ & & \multicolumn{2}{c}{Success rate $\uparrow$} & \multicolumn{2}{c}{Search time (s) $\downarrow$} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+Scenario & \#Q & Robot-only & Ours & Robot-only & Ours \\
+\midrule
+Easy & 6 & 1/6 (16.7\%) & \textbf{4/6 (66.7\%)} & 83.66 $\pm$ 14.11 & \textbf{52.95} $\pm$ 15.47 \\
+Hard & 12 & 3/12 (25.0\%) & \textbf{9/12 (75.0\%)} & 80.24 $\pm$ 27.51 & \textbf{46.03} $\pm$ 19.18 \\
+\midrule
+Overall & 18 & 4/18 (22.2\%) & \textbf{13/18 (72.2\%)} & 81.38 $\pm$ 23.48 & \textbf{48.34} $\pm$ 17.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Detailed variant: adds task-level SR and time over successful questions only ----
+\begin{table}[t]
+\centering
+\caption{Detailed results. Task SR counts a hard task as successful only if all of its object questions succeed. Time (succ.) averages search time over successful questions only.}
+\label{tab:retrieval_relocation_detail}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l ccc cc}
+\toprule
+Scenario & Method & Question SR & Task SR & Time (s) & Time succ.\ (s) & Median (s) \\
+\midrule
+\multirow{2}{*}{Easy} & Robot-only & 1/6 (16.7\%) & 1/6 & 83.66 $\pm$ 14.11 & 70.22 & 84.81 \\
+ & Ours & 4/6 (66.7\%) & 4/6 & 52.95 $\pm$ 15.47 & 44.19 $\pm$ 8.96 & 49.91 \\
+\midrule
+\multirow{2}{*}{Hard} & Robot-only & 3/12 (25.0\%) & 3/8 & 80.24 $\pm$ 27.51 & 75.49 $\pm$ 31.22 & 74.72 \\
+ & Ours & 9/12 (75.0\%) & 5/8 & 46.03 $\pm$ 19.18 & 46.37 $\pm$ 18.31 & 42.66 \\
+\midrule
+\multirow{2}{*}{Overall} & Robot-only & 4/18 (22.2\%) & 4/14 & 81.38 $\pm$ 23.48 & 74.17 $\pm$ 25.63 & 76.03 \\
+ & Ours & 13/18 (72.2\%) & 9/14 & 48.34 $\pm$ 17.88 & 45.70 $\pm$ 15.64 & 43.29 \\
+\bottomrule
+\end{tabular}
+\end{table}

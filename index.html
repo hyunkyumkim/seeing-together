@@ -4,317 +4,417 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seeing Together</title>
-<meta name="description" content="Shared, time-stamped object memory for a person in RayNeo X3 Pro glasses and a Unitree Go2. UCLA ECE M202A, Fall 2026.">
+<meta name="description" content="Seeing Together: smart glasses and a Unitree Go2 share one time-stamped object memory, so the robot can find things it never saw being moved. UCLA ECE M202A, Fall 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Seeing Together">
-  <a class="nav-title" href="#top">Seeing Together</a>
-  <div class="explore">
-    <button class="pill" id="exploreBtn" type="button" aria-expanded="false" aria-controls="exploreMenu">Explore</button>
-    <div class="explore-menu" id="exploreMenu" hidden>
-      <a href="#question">Question</a>
-      <a href="#scope">Scope</a>
-      <a href="#loop">How it works</a>
-      <a href="#map">Lab map</a>
-      <a href="#pose">Tag pose</a>
-      <a href="#places">Saved places</a>
-      <a href="#eval">Evaluation</a>
-      <a href="#plan">Plan</a>
-      <a href="#risks">Risks</a>
-      <a href="#cite">Citation</a>
-      <a href="P01_Checkpoint.pdf">Checkpoint slides (Nov 10)</a>
-      <a href="https://github.com/hyunkyumkim/seeing-together">Code</a>
-    </div>
+<nav class="nav" aria-label="Sections">
+  <a class="nav-title" href="#top"><span class="dot-logo" aria-hidden="true"></span>Seeing Together</a>
+  <div class="nav-links">
+    <a href="#idea">Idea</a>
+    <a href="#how">How it works</a>
+    <a href="#system">System</a>
+    <a href="#journey">Evaluation</a>
+    <a href="#results">Results</a>
+    <a href="#lab">Lab</a>
   </div>
-  <a class="pill out hide-sm" href="P01_Checkpoint.pdf">Checkpoint slides</a>
   <a class="pill solid" href="https://github.com/hyunkyumkim/seeing-together">Code</a>
 </nav>
 
 <main id="main">
+
+<!-- ============ HERO ============ -->
 <section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-head reveal">
+    <p class="kicker">UCLA ECE M202A · Fall 2026 · Project 1</p>
+    <h1>Seeing <span class="grad">Together</span></h1>
+    <p class="hero-sub">Smart glasses and a robot dog share one time-stamped object memory, so the robot can find things it <b>never saw being moved</b>.</p>
+    <p class="authors">Khang Nguyen &nbsp;·&nbsp; Hyun Kyum Kim</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn" href="https://github.com/hyunkyumkim/seeing-together">Code on GitHub</a>
+      <a class="btn" href="P01_Checkpoint.pdf">Checkpoint slides</a>
+    </div>
+  </div>
+
   <div class="wrap">
-    <p class="eyebrow">Seeing Together</p>
-    <h1 class="hx">The glasses saw it. The robot should still know where.</h1>
-    <p class="hero-sub">Shared, time-stamped object memory for a person in RayNeo X3 Pro glasses and a Unitree Go2.</p>
-    <p class="copy">Khang Nguyen and Hyun Kyum Kim · UCLA ECE M202A, Fall 2026</p>
+    <figure class="teaser reveal">
+      <div class="teaser-bar" aria-hidden="true"><i></i><i></i><i></i><span>seeing-together · one task, start to finish</span></div>
+      <img src="assets/figures/teaser.gif" width="960" height="540"
+           alt="Animated walkthrough in five steps. 1 Map: the Go2 walks the lab and builds a lidar map, and sees the white bottle on Oliver's desk. 2 See: a person in smart glasses moves the bottle to Khang's desk; the glasses record the move in the shared scene graph. 3 Ask: someone asks the robot to find the white bottle. 4 Recall: the VLM agent reads the memory. 5 Go and check: the robot walks to Khang's desk and confirms the bottle.">
+    </figure>
   </div>
-  <div class="wrap stage" style="margin-top:32px">
-    <img src="map_vis/mapping_teaser.gif" width="560" height="350" alt="The Go2 lidar map of the lab filling in as the robot walks. A red trail follows the path and a green dot marks the robot.">
-  </div>
-  <div class="wrap buy">
-    <p>17 named places on one lidar map.<span>Checkpoint slides: P01_Checkpoint.pdf (November 10, 2026)</span></p>
-    <a class="cta" href="P01_Checkpoint.pdf">Checkpoint slides</a>
+
+  <div class="wrap stats reveal">
+    <div class="stat"><b><span class="count" data-to="72.2" data-dec="1">72.2</span>%</b><span>task success with shared memory</span><em>vs 22.2% robot-only</em></div>
+    <div class="stat"><b><span class="count" data-to="3.3" data-dec="1">3.3</span>×</b><span>more objects found</span><em>13 of 18 vs 4 of 18</em></div>
+    <div class="stat"><b>−<span class="count" data-to="41" data-dec="0">41</span>%</b><span>search time</span><em>48.3 s vs 81.4 s mean</em></div>
+    <div class="stat"><b><span class="count" data-to="18" data-dec="0">18</span></b><span>object questions in a real lab</span><em>14 tasks, easy and hard</em></div>
   </div>
 </section>
 
-<section class="sec" id="question">
-  <div class="wrap-copy">
-    <p class="eyebrow">Question</p>
-    <h2 class="hx">Can shared memory beat a robot that only remembers itself?</h2>
-    <p class="lede">Can a robot improve object-search success and efficiency by maintaining shared, time-aware object-centric memory from human smart glasses and robot observations, and actively deciding when to inspect, ask, or report?</p>
-    <p class="copy">Instead of a language instruction or a long video log, the robot keeps object-level evidence and decides what to acquire next. A person may see a screwdriver on the workbench while the dog is elsewhere. Later the workbench is empty. <b>Both observations stay. The earlier one may be stale. The robot then looks again, or asks.</b></p>
-    <p class="copy"><b>Minimum deliverable.</b> The Go2 reaches an object that the glasses saw being moved while it was out of the robot’s view.</p>
-  </div>
-</section>
-
-<section class="sec band" id="scope">
+<!-- ============ IDEA ============ -->
+<section class="sec" id="idea">
   <div class="wrap">
-    <p class="eyebrow">Scope</p>
-    <h2 class="hx">One lab, one wearer, a small set of objects.</h2>
-    <p class="lede">The setting is one indoor lab, the RayNeo X3 Pro, a laptop hub, and the Go2 with ROS 2. AprilTags at known positions in the Go2 map are the shared anchor.</p>
-    <div class="steps">
-      <article class="step">
-        <p class="n">In scope</p>
-        <h3>What we build</h3>
-        <ul class="plain">
-          <li>A small predefined set of everyday objects, chosen so detection and localization are reliable.</li>
-          <li>The robot explores first, builds the map and an object-location memory, and initializes the shared memory.</li>
-          <li>The glasses stream camera and IMU. Tags place the wearer. Object moves update location and time before anyone asks.</li>
-          <li>An agent reads that memory and sends navigation goals to the Go2.</li>
-        </ul>
+    <p class="eyebrow">The idea</p>
+    <h2 class="hx">The glasses saw it. The robot should still know where.</h2>
+    <p class="lede">A robot remembers only what it has seen. People move things all the time when the robot is not looking. We let a person's smart glasses quietly report those moves into a memory the robot also reads.</p>
+
+    <div class="story">
+      <article class="story-card reveal" style="--c: var(--robot)">
+        <span class="story-n">1</span>
+        <h3>The robot maps the lab</h3>
+        <p>The Go2 walks the room once, builds a LiDAR map, and notes that the white bottle is on <b>Oliver's desk</b> at time t₀.</p>
       </article>
-      <article class="step">
-        <p class="n">Out of scope</p>
-        <h3>What we leave out</h3>
-        <ul class="plain">
-          <li>Open-vocabulary detection of arbitrary objects.</li>
-          <li>Localization without tags. No visual SLAM on the glasses.</li>
-          <li>Multiple rooms, multiple users, or outdoor use.</li>
-        </ul>
+      <article class="story-card reveal" style="--c: var(--human)">
+        <span class="story-n">2</span>
+        <h3>A person moves the bottle</h3>
+        <p>The robot is elsewhere. The wearer's glasses see the bottle land on <b>Khang's desk</b> and write that observation at t₁.</p>
       </article>
+      <article class="story-card reveal" style="--c: var(--agent)">
+        <span class="story-n">3</span>
+        <h3>"Find the white bottle."</h3>
+        <p>A robot on its own would walk to Oliver's desk and find nothing. With the shared memory, it goes <b>straight to Khang's desk</b>.</p>
+      </article>
+    </div>
+
+    <div class="question reveal">
+      <p class="eyebrow small">Research question</p>
+      <p>Can a robot find objects more often, and faster, when it keeps a <b>shared, time-stamped, object-level memory</b> built from both human smart glasses and its own observations?</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="loop">
+<!-- ============ HOW IT WORKS (fig_arch) ============ -->
+<section class="sec band" id="how">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2 class="hx">One lab. Three streams.</h2>
-    <p class="lede">The glasses do not run SLAM. Tags at known positions in the Go2 map are the link between the two.</p>
-    <div class="steps">
-      <article class="step">
-        <p class="n">01</p>
-        <h3>Glasses</h3>
-        <p>The RayNeo X3 Pro streams camera frames and IMU to the laptop. A tag in view places the wearer. An object move updates that object’s location and time.</p>
+    <h2 class="hx">Two devices, one map, one memory.</h2>
+    <p class="lede">The glasses do not run SLAM. AprilTags on each desk, surveyed in the robot's LiDAR map, tie the glasses' view to the robot's coordinate frame. Every observation is stored with who saw it, when, and where. Nothing is overwritten; the newest observation wins.</p>
+
+    <figure class="fig reveal">
+      <button class="zoom" type="button" data-zoom="assets/figures/fig_arch.svg" aria-label="Enlarge the architecture figure">
+        <img src="assets/figures/fig_arch.svg" width="1440" height="760" loading="lazy"
+             alt="Architecture. Left, human with smart glasses: 2 See, anchor tags give where the glasses are and an object tag gives where the object is; 3 Ask, a plain-language request. Center, shared memory: one LiDAR map for both devices and a scene graph of desks and objects with time-stamped observations from the robot (history) and the glasses (newest). Bottom, 4 Recall and plan: a VLM agent calls where_is, go_to, look, finish. Right, robot: 1 Map, LiDAR occupancy grid and 17 places; 5 Go and check, the robot camera confirms the bottle at Khang's desk.">
+      </button>
+      <figcaption>Click to enlarge. Colors follow the actors throughout this page: <span class="tag h">human / glasses</span> <span class="tag m">shared memory</span> <span class="tag a">agent</span> <span class="tag r">robot</span></figcaption>
+    </figure>
+
+    <ol class="flow">
+      <li class="reveal" style="--c: var(--robot)"><span>1</span><div><h3>Map</h3><p>The Go2 builds a 5 cm LiDAR occupancy grid. 17 named places (desks, sofa, podium…) each get a stand pose. Every desk becomes a node in memory.</p></div></li>
+      <li class="reveal" style="--c: var(--human)"><span>2</span><div><h3>See</h3><p>The RayNeo X3 Pro streams camera (30 fps) and IMU to a laptop. Anchor tags locate the glasses; a small tag on each object locates the object. A move counts after 5 agreeing frames.</p></div></li>
+      <li class="reveal" style="--c: var(--human)"><span>3</span><div><h3>Ask</h3><p>Someone asks in plain language, with no location given: <i>"Find the white bottle."</i></p></div></li>
+      <li class="reveal" style="--c: var(--agent)"><span>4</span><div><h3>Recall &amp; plan</h3><p>A vision-language agent (Qwen3-VL-8B or GPT-4o) reads the memory and drives the robot through tools, one call per turn: <code>where_is → go_to → look → finish</code>.</p></div></li>
+      <li class="reveal" style="--c: var(--robot)"><span>5</span><div><h3>Go &amp; check</h3><p>A* plans to the desk's stand pose. The robot looks with its cameras and compares against a reference photo before reporting success.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SYSTEM + TECH STACK (fig_system) ============ -->
+<section class="sec" id="system">
+  <div class="wrap">
+    <p class="eyebrow">System &amp; tech stack</p>
+    <h2 class="hx">What actually runs, and where.</h2>
+    <p class="lede">A laptop hub joins the glasses, the shared scene graph, the agent, and a ROS 2 container that talks to the Go2. All positions live in one map frame.</p>
+
+    <figure class="fig reveal">
+      <button class="zoom" type="button" data-zoom="assets/figures/fig_system.svg" aria-label="Enlarge the system figure">
+        <img src="assets/figures/fig_system.svg" width="1440" height="1112" loading="lazy"
+             alt="System diagram. Glasses: RayNeo X3 Pro Android app streaming JPEG over TCP and IMU over UDP. Laptop hub: 1 glasses localization (receive frames, detect AprilTags, solvePnP pose, object position, assign a desk, confirm then write); 2 shared scene graph of places, objects and observations; 5 VLM agent with 20 tools. Docker ROS 2 Humble container: sensor bridges for the Go2 and a RealSense L515, 3 LiDAR mapping, 4 navigation with A*, console and agent API. People: the user starts a task; a supervisor can stop or take over from the browser console. Bottom: shared files and coordinate frames.">
+      </button>
+      <figcaption>Click to enlarge. Numbered modules match the five stages above.</figcaption>
+    </figure>
+
+    <div class="stack">
+      <article class="stack-card reveal" style="--c: var(--human)">
+        <p class="stack-k">Glasses</p>
+        <h3>RayNeo X3 Pro</h3>
+        <ul>
+          <li>Android app in Kotlin, Camera2</li>
+          <li>640×480 JPEG over TCP at 30 fps</li>
+          <li>IMU ≈110 Hz over UDP, gravity per frame</li>
+        </ul>
       </article>
-      <article class="step">
-        <p class="n">02</p>
-        <h3>Memory</h3>
-        <p>The laptop keeps object-level evidence, not a long video log. Each observation has a place and a timestamp, so a later look can mark an earlier one stale.</p>
+      <article class="stack-card reveal" style="--c: var(--human)">
+        <p class="stack-k">Perception</p>
+        <h3>Tag localization</h3>
+        <ul>
+          <li>OpenCV ArUco, tag36h11</li>
+          <li>solvePnP (IPPE) on two 15 cm anchors</li>
+          <li>IMU gravity fixes pitch and roll</li>
+        </ul>
       </article>
-      <article class="step">
-        <p class="n">03</p>
-        <h3>Go2</h3>
-        <p>The dog builds the map and the first object memory. An agent reads that memory and sends a navigation goal. The planner, not the model, routes around furniture.</p>
+      <article class="stack-card reveal" style="--c: var(--memory)">
+        <p class="stack-k">Memory</p>
+        <h3>Shared scene graph</h3>
+        <ul>
+          <li>Python: places → objects → observations</li>
+          <li>Who / when / where, status observed · unknown · missing</li>
+          <li>Atomic JSON save (.tmp + rename)</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal" style="--c: var(--agent)">
+        <p class="stack-k">Agent</p>
+        <h3>VLM tool use</h3>
+        <ul>
+          <li>Qwen3-VL-8B-Instruct on a local GPU (transformers)</li>
+          <li>or GPT-4o with native function calls</li>
+          <li>20 tools; full transcript logged</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal" style="--c: var(--robot)">
+        <p class="stack-k">Robot</p>
+        <h3>Unitree Go2 + L515</h3>
+        <ul>
+          <li>ROS 2 Humble in Docker, WebRTC bridge</li>
+          <li>4D LiDAR, odometry, IMU, front camera</li>
+          <li>RealSense L515 on a Raspberry Pi 4</li>
+        </ul>
+      </article>
+      <article class="stack-card reveal" style="--c: var(--robot)">
+        <p class="stack-k">Mapping &amp; navigation</p>
+        <h3>Grid + A*</h3>
+        <ul>
+          <li>5 cm grid, height bands, scan-to-map line-up</li>
+          <li>A* on 10 cm grid, 0.28 m clearance</li>
+          <li>Web console: a person's STOP always wins</li>
+        </ul>
       </article>
     </div>
+
+    <details class="more reveal">
+      <summary>Under the hood: localization math, memory update, navigation, agent loop</summary>
+      <figure class="fig">
+        <button class="zoom" type="button" data-zoom="assets/figures/fig_mechanisms.svg" aria-label="Enlarge the mechanisms figure">
+          <img src="assets/figures/fig_mechanisms.svg" width="1440" height="1112" loading="lazy"
+               alt="Four panels. (a) Glasses localization from anchor tags: T_MC = T_MA T_CA inverse, p_M = T_MC p_C. (b) Scene graph update: all observations of the white bottle are kept, the newest decides the desk, a move is committed after 5 agreeing frames. (c) Navigation on the lab map with A*, stand poses and inflated no-go areas. (d) VLM agent loop: context, tool call, Go2 console, observation; search policy checks at most two desks.">
+        </button>
+        <figcaption>(a) The glasses' pose in the map is the surveyed anchor pose times the inverse of the camera-to-anchor pose. (b) Old observations stay; the newest decides. (c) The robot stops at the desk's stand pose, not on the object. (d) The agent checks the remembered desk first, then the original one.</figcaption>
+      </figure>
+    </details>
   </div>
 </section>
 
-<section class="sec" id="map">
+<!-- ============ EVALUATION JOURNEY ============ -->
+<section class="sec band" id="journey">
   <div class="wrap">
-    <p class="eyebrow">Lab map</p>
-    <h2 class="hx">The dog maps the room, then walks the names.</h2>
-    <p class="lede">The robot reads one occupancy grid, about 100 m², saved 21 Nov 2026. People marked 17 places on it: desks, the sofa, the podium, the doors, the water cooler.</p>
-    <div class="pair">
-      <figure class="shot">
-        <img src="map_vis/top.png" width="748" height="668" alt="Top-down lidar map with the robot path in red.">
-        <figcaption>Top view. Blue is the lidar cloud. Red is where the dog walked. Green is the robot.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="map_vis/view.png" width="1400" height="900" alt="Oblique lidar view of the lab and the walked path.">
-        <figcaption>The same survey from the side. The console and the agent both use this map frame.</figcaption>
-      </figure>
-    </div>
+    <p class="eyebrow">Evaluation, step by step</p>
+    <h2 class="hx">From "can the glasses even stream?" to a full lab test.</h2>
+    <p class="lede">We tested each link of the chain before trusting the next one. Each stage below fixed a problem that would have broken the end-to-end system.</p>
+
+    <ol class="timeline">
+      <!-- Stage 1 -->
+      <li class="tl reveal">
+        <div class="tl-dot">1</div>
+        <div class="tl-body">
+          <p class="tl-date">Nov 2 · Feasibility</p>
+          <h3>Can the glasses stream reliably?</h3>
+          <div class="mini">
+            <div><b>0%</b><span>IMU packet loss at ≈109.5 Hz; recovers after a Wi-Fi drop</span></div>
+            <div><b>18/18</b><span>stills with the tag detected, 0.5–3 m, up to 60°</span></div>
+            <div><b>106 ms</b><span>median camera latency over Wi-Fi (p95 133 ms) at 29.8 fps</span></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Stage 2 -->
+      <li class="tl reveal">
+        <div class="tl-dot">2</div>
+        <div class="tl-body">
+          <p class="tl-date">Nov 18 · Calibration &amp; tag pose</p>
+          <h3>One tag is not enough. Two are.</h3>
+          <p>After calibration (RMS 0.27 px) we compared the glasses' estimated position with tape-measured ground truth in a home test room: 9 poses × 3 placements × 20 frames. One tag can flip its tilt when seen from far away; a second tag 20 cm apart mostly removes that.</p>
+          <div class="callout"><b>120 cm → 6 cm</b><span>position error at 2 m / 30°, one tag vs two</span></div>
+          <div class="hbar" id="poseChart" role="img" aria-label="Mean position error in centimeters, one tag versus two tags, at nine poses. Values are listed in the table below the chart."></div>
+          <p class="legend"><span><i style="background:var(--c-one)"></i>One tag</span><span><i style="background:var(--c-two)"></i>Two tags</span><span class="muted">Mean position error (cm). Hover a bar for the value.</span></p>
+          <details class="tbl"><summary>Show as table</summary><div class="table-wrap"><table id="poseTable"><thead><tr><th>Pose</th><th>One tag (cm)</th><th>Two tags (cm)</th></tr></thead><tbody></tbody></table></div></details>
+          <div class="poses">
+            <figure><img src="pose-test/calib/calib_000.jpg" width="480" height="640" loading="lazy" alt="Checkerboard used to calibrate the glasses camera."><figcaption>Calibration board</figcaption></figure>
+            <figure><img src="pose-test/poses/d100_a0_r1/frame_00.jpg" width="480" height="640" loading="lazy" alt="Two AprilTags on a wall, seen head-on from 1 meter."><figcaption>1 m, head-on</figcaption></figure>
+            <figure><img src="pose-test/poses/d100_a30_r1/frame_00.jpg" width="480" height="640" loading="lazy" alt="Two AprilTags on a wall, seen at 30 degrees from 1 meter."><figcaption>1 m, 30°</figcaption></figure>
+            <figure><img src="pose-test/poses/d200_a30_r1/frame_00.jpg" width="480" height="640" loading="lazy" alt="Two AprilTags on a wall, seen at 30 degrees from 2 meters."><figcaption>2 m, 30°</figcaption></figure>
+          </div>
+        </div>
+      </li>
+
+      <!-- Stage 3 -->
+      <li class="tl reveal">
+        <div class="tl-dot">3</div>
+        <div class="tl-body">
+          <p class="tl-date">Dec 1 · IMU tilt fix</p>
+          <h3>Let gravity decide which way is up.</h3>
+          <p>Head-on views at 2–3 m were still ambiguous. We take pitch and roll from the glasses' gravity sensor and solve only heading and position from the tags.</p>
+          <div class="mini">
+            <div><b>26.5 → 0.3 cm</b><span>vertical spread at 2 m with the IMU fix</span></div>
+            <div><b>29.3 → 14.2 cm</b><span>position error at 2 m head-on</span></div>
+            <div><b>72.7 → 36.5 cm</b><span>position error at 3 m head-on</span></div>
+          </div>
+          <p class="note">What remains is sideways (heading) error, which gravity cannot observe. IMU and frame timestamps agree to 0.1 ms (median).</p>
+        </div>
+      </li>
+
+      <!-- Stage 4 -->
+      <li class="tl reveal">
+        <div class="tl-dot">4</div>
+        <div class="tl-body">
+          <p class="tl-date">Dec 1 · Glasses → memory</p>
+          <h3>Writing moves into the scene graph.</h3>
+          <p>Bench test with tags on a monitor at 1 m, switching the object between desks.</p>
+          <div class="mini">
+            <div><b>1.0 cm</b><span>mean object position error (1.5–2.0 cm with the IMU fix)</span></div>
+            <div><b>5 frames</b><span>to commit a desk change, both directions</span></div>
+            <div><b>0</b><span>false moves, and no writes with the anchors hidden</span></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Stage 5 -->
+      <li class="tl final reveal">
+        <div class="tl-dot">5</div>
+        <div class="tl-body">
+          <p class="tl-date">Dec · End-to-end in the lab</p>
+          <h3>The real question: does the robot find more?</h3>
+          <p>Full system on the Go2 against a robot-only baseline. <a href="#results">Results below ↓</a></p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="sec band" id="pose">
+<!-- ============ FINAL RESULTS ============ -->
+<section class="sec" id="results">
   <div class="wrap">
-    <p class="eyebrow">Tag pose</p>
-    <h2 class="hx">Two tags, not one, where the view is hard.</h2>
-    <p class="lede">After calibration (640×480, RMS 0.27 px), the glasses estimate their pose from 15 cm AprilTags and we compare with tape. <b>Under 1 m both setups stay within a few centimeters. Head-on at 2–3 m, one tag flips the tilt.</b></p>
-    <div class="call">
-      <b>120 cm → 6 cm</b>
-      <p class="copy" style="margin-top:8px">Position error at 2 m and 30°, one tag versus two tags seen together. At 3 m head-on, two tags still leave about 90 cm. That case stays open: use an oblique view, or the IMU gravity direction.</p>
-    </div>
-    <div class="chart" role="img" aria-label="Mean position error in centimeters, one tag versus two tags, at nine poses.">
-      <div class="row"><div class="lab">0.5 m, head-on</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:1.7%"></i></div><em>2.0</em></div><div class="barline"><div class="bar two"><i style="width:1.5%"></i></div><em>1.8</em></div></div></div>
-      <div class="row"><div class="lab">0.5 m, 30°</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:1.7%"></i></div><em>2.1</em></div><div class="barline"><div class="bar two"><i style="width:1.5%"></i></div><em>1.8</em></div></div></div>
-      <div class="row"><div class="lab">0.5 m, 60°</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:3.3%"></i></div><em>4.0</em></div><div class="barline"><div class="bar two"><i style="width:2.7%"></i></div><em>3.3</em></div></div></div>
-      <div class="row"><div class="lab">1 m, head-on</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:14%"></i></div><em>16.8</em></div><div class="barline"><div class="bar two"><i style="width:4.6%"></i></div><em>5.5</em></div></div></div>
-      <div class="row"><div class="lab">1 m, 30°</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:2.7%"></i></div><em>3.3</em></div><div class="barline"><div class="bar two"><i style="width:2.6%"></i></div><em>3.1</em></div></div></div>
-      <div class="row"><div class="lab">1 m, 60°</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:2.8%"></i></div><em>3.4</em></div><div class="barline"><div class="bar two"><i style="width:2.7%"></i></div><em>3.3</em></div></div></div>
-      <div class="row"><div class="lab">2 m, head-on</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:44%"></i></div><em>53</em></div><div class="barline"><div class="bar two"><i style="width:19%"></i></div><em>23</em></div></div></div>
-      <div class="row"><div class="lab">2 m, 30°</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:100%"></i></div><em>120</em></div><div class="barline"><div class="bar two"><i style="width:5.1%"></i></div><em>6.1</em></div></div></div>
-      <div class="row"><div class="lab">3 m, head-on</div><div class="bars"><div class="barline"><div class="bar one"><i style="width:89%"></i></div><em>108</em></div><div class="barline"><div class="bar two"><i style="width:75%"></i></div><em>90</em></div></div></div>
-    </div>
-    <p class="legend"><span><i class="one"></i>One tag</span><span><i class="two"></i>Two tags</span><span>Mean position error, centimeters. Home test room, 3 placements × 20 frames.</span></p>
+    <p class="eyebrow">Final evaluation</p>
+    <h2 class="hx">Shared memory finds 3× more, in less time.</h2>
+    <p class="lede">Objects are relocated while the robot is not looking; then the robot is asked to find them. Both conditions use the same agent, map, and tasks. The only difference is the memory.</p>
 
-    <div class="gallery poses">
-      <figure>
-        <img src="pose-test/calib/calib_000.jpg" width="480" height="640" alt="Checkerboard used to calibrate the glasses camera.">
-        <figcaption>Calibration board</figcaption>
+    <div class="cond">
+      <div class="cond-card reveal" style="--c: var(--c-one)">
+        <p class="stack-k">Baseline</p>
+        <h3>Robot-only</h3>
+        <p>Static scene graph: the robot reads only the initial scene it recorded while mapping.</p>
+      </div>
+      <div class="cond-card reveal" style="--c: var(--c-two)">
+        <p class="stack-k">Ours</p>
+        <h3>Seeing Together</h3>
+        <p>Shared scene graph, updated live by the glasses with time-stamped observations.</p>
+      </div>
+      <div class="cond-card plain reveal">
+        <p class="stack-k">Tasks</p>
+        <h3>14 tasks · 18 questions</h3>
+        <p><b>Easy:</b> move 1 object to 1 place (6 tasks). <b>Hard:</b> move 2–3 objects or places (8 tasks, 12 object questions).</p>
+      </div>
+    </div>
+
+    <div class="charts">
+      <figure class="chart-card reveal">
+        <figcaption><h3>Success rate</h3><p>Share of object questions where the robot found the object. Higher is better.</p></figcaption>
+        <div id="srChart" class="chart" role="img" aria-label="Success rate. Easy: robot-only 16.7% (1 of 6), ours 66.7% (4 of 6). Hard: robot-only 25.0% (3 of 12), ours 75.0% (9 of 12). Overall: robot-only 22.2% (4 of 18), ours 72.2% (13 of 18)."></div>
+        <p class="legend"><span><i class="hatch"></i>Robot-only</span><span><i style="background:var(--c-two)"></i>Seeing Together (ours)</span></p>
       </figure>
-      <figure>
-        <img src="pose-test/poses/d100_a0_r1/frame_00.jpg" width="480" height="640" alt="Two AprilTags on a wall, seen head-on from about 1 meter.">
-        <figcaption>1 m, head-on</figcaption>
-      </figure>
-      <figure>
-        <img src="pose-test/poses/d100_a30_r1/frame_00.jpg" width="480" height="640" alt="Two AprilTags on a wall, seen at an angle from about 1 meter.">
-        <figcaption>1 m, 30°</figcaption>
-      </figure>
-      <figure>
-        <img src="pose-test/poses/d200_a30_r1/frame_00.jpg" width="480" height="640" alt="Two AprilTags on a wall, seen from about 2 meters at 30 degrees.">
-        <figcaption>2 m, 30°</figcaption>
+      <figure class="chart-card reveal">
+        <figcaption><h3>Search time</h3><p>Seconds per question; each dot is one question, the bar is mean ± SD. Lower is better.</p></figcaption>
+        <div id="stChart" class="chart" role="img" aria-label="Search time in seconds. Easy: robot-only 83.7 ± 14.1, ours 53.0 ± 15.5, not significant (p = 0.094). Hard: robot-only 80.2 ± 27.5, ours 46.0 ± 19.2, p = 0.005. Overall: robot-only 81.4 ± 23.5, ours 48.3 ± 17.9, p < 0.001."></div>
+        <p class="legend"><span><i style="background:var(--c-one)"></i>Robot-only</span><span><i style="background:var(--c-two)"></i>Ours</span><span class="muted">● success &nbsp; ○ failure</span></p>
       </figure>
     </div>
-  </div>
-</section>
 
-<section class="sec" id="places">
-  <div class="wrap">
-    <p class="eyebrow">Saved places</p>
-    <h2 class="hx">The robot already has a name for where to stand.</h2>
-    <p class="lede">Each place is a stand pose, a facing direction, and a photo from the Go2’s front camera. The agent chooses the name. The planner drives there.</p>
-    <div class="gallery">
-      <figure>
-        <img src="robot_stack/go2_maps/lab_places/water_cooler_front.jpg" width="1280" height="720" alt="Front view of the water cooler and an AprilTag on the cabinet.">
-        <figcaption>Water cooler, straight on</figcaption>
-      </figure>
-      <figure>
-        <img src="robot_stack/go2_maps/lab_places/sofa.jpg" width="640" height="360" alt="Go2 view of the lab sofa.">
-        <figcaption>Sofa</figcaption>
-      </figure>
-      <figure>
-        <img src="robot_stack/go2_maps/lab_places/conference_table.jpg" width="640" height="360" alt="Go2 view of the conference table.">
-        <figcaption>Conference table</figcaption>
-      </figure>
-      <figure>
-        <img src="robot_stack/go2_maps/lab_places/podium.jpg" width="640" height="360" alt="Go2 view of the podium.">
-        <figcaption>Podium</figcaption>
-      </figure>
-      <figure>
-        <img src="robot_stack/go2_maps/lab_places/workbench.jpg" width="640" height="360" alt="Go2 view of the workbench.">
-        <figcaption>Workbench</figcaption>
-      </figure>
-      <figure>
-        <img src="robot_stack/go2_maps/lab_places/door_stairwell.jpg" width="640" height="360" alt="Go2 view of the stairwell door.">
-        <figcaption>Stairwell door</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec band" id="eval">
-  <div class="wrap">
-    <p class="eyebrow">Evaluation</p>
-    <h2 class="hx">Same object, three memories.</h2>
-    <p class="lede">An object from a small predefined set is moved while the robot is not looking. Then the robot is asked to find it. At least 10 trials per condition, same placements.</p>
-    <div class="table-wrap">
-      <table>
+    <div class="table-wrap reveal">
+      <table class="results">
         <thead>
-          <tr><th>Condition</th><th>What the robot uses</th></tr>
+          <tr><th rowspan="2">Scenario</th><th rowspan="2">#Q</th><th colspan="2" class="grp">Success rate ↑</th><th colspan="2" class="grp">Search time (s) ↓</th></tr>
+          <tr><th>Robot-only</th><th>Ours</th><th>Robot-only</th><th>Ours</th></tr>
         </thead>
         <tbody>
-          <tr><td>Robot-only</td><td>Only its own last observation of the object.</td></tr>
-          <tr><td>Naive human + robot</td><td>Glasses observations, without timestamps or staleness.</td></tr>
-          <tr><td>Seeing Together</td><td>Shared, time-stamped memory from the glasses and the robot.</td></tr>
+          <tr><td>Easy</td><td>6</td><td>1/6 (16.7%)</td><td class="win">4/6 (66.7%)</td><td>83.66 ± 14.11</td><td class="win">52.95 ± 15.47</td></tr>
+          <tr><td>Hard</td><td>12</td><td>3/12 (25.0%)</td><td class="win">9/12 (75.0%)</td><td>80.24 ± 27.51</td><td class="win">46.03 ± 19.18</td></tr>
+          <tr class="total"><td>Overall</td><td>18</td><td>4/18 (22.2%)</td><td class="win">13/18 (72.2%)</td><td>81.38 ± 23.48</td><td class="win">48.34 ± 17.88</td></tr>
         </tbody>
       </table>
     </div>
-    <ul class="plain">
-      <li><b>Primary metric:</b> task success rate. <b>Secondary:</b> search time, unnecessary actions, clarification turns, and final position error.</li>
-      <li><b>Trials:</b> at least 10 per condition, with the same object placements across conditions.</li>
-      <li><b>Stress tests:</b> the object is moved out of the robot’s view, and Wi-Fi drops in the middle of a task.</li>
-      <li><b>Component test:</b> tag pose in a home test room, at 0.5, 1, 2, and 3 m and at 0°, 30°, and 60°, one tag against two.</li>
-    </ul>
+
+    <div class="takeaways">
+      <div class="reveal"><b>Robot-only fails for a simple reason.</b><p>It goes to where the object <i>was</i>. When something moved while it was away, its memory is wrong and the search ends at an empty desk.</p></div>
+      <div class="reveal"><b>Harder tasks widen the gap.</b><p>With 2–3 objects moved, success went from 25% to 75%, and search time dropped by 43% (p = 0.005).</p></div>
+      <div class="reveal"><b>Task-level success: 9/14 vs 4/14.</b><p>A hard task counts only if every object in it is found. Mean time over successful questions: 45.7 s vs 74.2 s.</p></div>
+    </div>
+
+    <details class="more reveal">
+      <summary>All 18 questions</summary>
+      <div class="table-wrap">
+        <table class="perq" id="perqTable">
+          <thead><tr><th>#</th><th>Task</th><th>Scenario</th><th>Object</th><th>Robot-only</th><th>Ours</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Downloads: <a href="assets/results/per_question_results.csv">per_question_results.csv</a> · <a href="assets/results/fig1_success_rate.pdf">success rate (PDF)</a> · <a href="assets/results/fig2_search_time.pdf">search time (PDF)</a> · <a href="assets/results/results_table.tex">LaTeX table</a></p>
+    </details>
   </div>
 </section>
 
-<section class="sec" id="plan">
+<!-- ============ LAB ============ -->
+<section class="sec band" id="lab">
   <div class="wrap">
-    <p class="eyebrow">Plan</p>
-    <h2 class="hx">What is done, and what is next.</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Task</th><th>Owner</th><th>Target</th></tr></thead>
-        <tbody>
-          <tr><td>Camera calibration; tag pose error versus tape, one tag against two</td><td>Hyun Kyum</td><td>Done (Nov 18)</td></tr>
-          <tr><td>Live glasses tag and IMU observations into the shared memory</td><td>Hyun Kyum</td><td>Nov 24</td></tr>
-          <tr><td>Resolve the head-on tilt ambiguity with the IMU gravity direction</td><td>Hyun Kyum</td><td>Nov 24</td></tr>
-          <tr><td>Clearer map and memory construction; LLM-controlled navigation</td><td>Khang</td><td>Done (Nov 24)</td></tr>
-          <tr><td>End-to-end integration; Robot-only and Naive comparison runs</td><td>Both</td><td>Dec 4</td></tr>
-          <tr><td>Final presentation and report</td><td>Both</td><td>Dec 5–11</td></tr>
-        </tbody>
-      </table>
+    <p class="eyebrow">The lab</p>
+    <h2 class="hx">One room, 17 named places, one LiDAR map.</h2>
+    <p class="lede">About 100 m². Each place is a stand pose, a facing direction, and a photo from the robot's camera. The agent picks the name; the planner drives there.</p>
+    <div class="pair">
+      <figure class="shot reveal"><img src="map_vis/mapping_teaser.gif" width="560" height="350" loading="lazy" alt="The Go2 lidar map of the lab filling in as the robot walks; a red trail follows the path."><figcaption>The map fills in as the Go2 walks the lab.</figcaption></figure>
+      <figure class="shot reveal"><img src="map_vis/view.png" width="1400" height="900" loading="lazy" alt="Oblique lidar view of the lab and the walked path."><figcaption>The same survey from the side. The glasses, memory, and agent all use this map frame.</figcaption></figure>
     </div>
-    <h3 class="subhead">Response to checkpoint feedback</h3>
-    <ul class="plain">
-      <li><b>Which objects are recorded before the user asks?</b> A predefined set. The robot builds the initial memory. The glasses update a tracked object when it moves.</li>
-      <li><b>Compare one tag with two.</b> Added to the pose test. Two tags cut the hardest errors, from 120 cm to 6 cm at 2 m / 30°, and from 17 cm to 5.5 cm at 1 m head-on. We will place at least two tags per area.</li>
-      <li><b>Validate in a home test room first?</b> The instructor approved it. Tag pose runs there against tape. The lab is for the end-to-end comparison.</li>
-    </ul>
-  </div>
-</section>
+    <div class="gallery">
+      <figure class="reveal"><img src="robot_stack/go2_maps/lab_places/desk_khang.jpg" loading="lazy" alt="Go2 view of Khang's desk."><figcaption>Khang's desk</figcaption></figure>
+      <figure class="reveal"><img src="robot_stack/go2_maps/lab_places/desk_oliver.jpg" loading="lazy" alt="Go2 view of Oliver's desk."><figcaption>Oliver's desk</figcaption></figure>
+      <figure class="reveal"><img src="robot_stack/go2_maps/lab_places/water_cooler_front.jpg" loading="lazy" alt="Water cooler with an AprilTag on the cabinet."><figcaption>Water cooler</figcaption></figure>
+      <figure class="reveal"><img src="robot_stack/go2_maps/lab_places/conference_table.jpg" loading="lazy" alt="Go2 view of the conference table."><figcaption>Conference table</figcaption></figure>
+      <figure class="reveal"><img src="robot_stack/go2_maps/lab_places/sofa.jpg" loading="lazy" alt="Go2 view of the lab sofa."><figcaption>Sofa (robot start)</figcaption></figure>
+      <figure class="reveal"><img src="robot_stack/go2_maps/lab_places/workbench.jpg" loading="lazy" alt="Go2 view of the workbench."><figcaption>Workbench</figcaption></figure>
+    </div>
 
-<section class="sec band" id="risks">
-  <div class="wrap">
-    <p class="eyebrow">Remaining risks</p>
-    <h2 class="hx">Where it can still fail, and the fallback.</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Risk</th><th>Fallback</th></tr></thead>
-        <tbody>
-          <tr><td>Tag pose error is too large to place an observation on the map. It is small up to 1 m, but a head-on view at 2–3 m flips the tilt.</td><td>Two or more tags per area, and oblique views. Resolve the tilt with the IMU gravity direction. Otherwise snap the observation to the nearest saved place.</td></tr>
-          <tr><td>Live tag detection is unreliable at distance while worn. In the Nov 2 live test, 15 cm tags were found in 18–93% of frames at 2 m, and in 95–100% up to 3 m with the glasses held still.</td><td>Larger tags, more tags per area, or closer viewing distances.</td></tr>
-          <tr><td>The robot side is only tested offline on a saved map so far.</td><td>Run the comparison with the robot driven to the saved places.</td></tr>
-          <tr><td>Wi-Fi drops during a task.</td><td>Buffer observations and resume. The IMU stream already recovers after a drop.</td></tr>
-        </tbody>
-      </table>
+    <h3 class="subhead">Tracked objects</h3>
+    <div class="objects">
+      <figure class="reveal"><img src="objects/oliver_white_bottle.jpg" loading="lazy" alt="White bottle"><figcaption>white bottle</figcaption></figure>
+      <figure class="reveal"><img src="objects/khang_orange_bottle.jpg" loading="lazy" alt="Orange bottle"><figcaption>orange bottle</figcaption></figure>
+      <figure class="reveal"><img src="objects/joseph_green_bottle.jpg" loading="lazy" alt="Green bottle"><figcaption>green bottle</figcaption></figure>
+      <figure class="reveal"><img src="objects/kang_wooden_bottle.jpg" loading="lazy" alt="Wooden bottle"><figcaption>wooden bottle</figcaption></figure>
+      <figure class="reveal"><img src="objects/oliver_red_rectangular_box.jpg" loading="lazy" alt="Red box"><figcaption>red box</figcaption></figure>
+      <figure class="reveal"><img src="objects/khang_grey_car_toy.jpg" loading="lazy" alt="Grey toy car"><figcaption>grey car</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="sec" id="tests">
-  <div class="wrap">
-    <p class="eyebrow">Feasibility tests</p>
-    <h2 class="hx">What has already been measured.</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Result so far</th></tr></thead>
-        <tbody>
-          <tr><td>IMU streaming over Wi-Fi</td><td>Done</td><td>20 s runs: 0% loss, about 109.5 Hz. The app survives a Wi-Fi drop and resumes.</td></tr>
-          <tr><td>Camera access and AprilTag detection</td><td>Done</td><td>Tag detected in 18/18 stills at 0.5–3 m and about 30°/60° (tag on a screen).</td></tr>
-          <tr><td>Camera frame streaming latency</td><td>Done</td><td>640×480 over Wi-Fi: 29.8 fps, 0.8% dropped, median/p95 latency 106/133 ms. Larger frames are limited by JPEG encoding on the glasses.</td></tr>
-          <tr><td>Shared-memory schema</td><td>Prototype</td><td>Tag observations from the glasses load. Robot observations are still mocked.</td></tr>
-          <tr><td>Calibration and tag pose</td><td>Done</td><td>640×480 calibration RMS 0.27 px. Distance error under 6 cm up to 3 m. Position error 2–6 cm up to 1 m with two tags. Head-on at 2–3 m: 23–108 cm (tilt ambiguity).</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
+<!-- ============ SCOPE + CITE ============ -->
 <section class="sec" id="cite">
-  <div class="wrap-copy">
-    <p class="eyebrow">Paper and code</p>
-    <h2 class="hx">Course project, Fall 2026.</h2>
-    <p class="lede">The linked PDF is the checkpoint deck, not the final report. <b>Checkpoint slides: <a href="P01_Checkpoint.pdf">P01_Checkpoint.pdf</a> (November 10, 2026).</b></p>
-    <p class="copy">The code for the glasses tests, the shared-memory prototype, and the Go2 stack is on <a href="https://github.com/hyunkyumkim/seeing-together">GitHub</a>.</p>
-    <pre class="cite">@misc{nguyen2026seeingtogether,
-  title  = {Seeing Together: Smart Glasses-Augmented Spatial
-            Memory for Human-Robot Collaboration},
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Scope &amp; limits</p>
+      <h2 class="hx sm">What this does not do (yet).</h2>
+      <ul class="plain">
+        <li>Objects carry small AprilTags; there is no open-vocabulary detection.</li>
+        <li>The glasses localize only from tags; no visual SLAM on the glasses.</li>
+        <li>One room, one wearer, a small predefined set of objects.</li>
+        <li>Heading error at 3 m head-on remains; we place two tags per desk and prefer oblique views.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Cite</p>
+      <h2 class="hx sm">Course project, Fall 2026.</h2>
+      <pre class="cite">@misc{nguyen2026seeingtogether,
+  title  = {Seeing Together: Smart Glasses-Augmented
+            Spatial Memory for Human-Robot Collaboration},
   author = {Nguyen, Khang and Kim, Hyun Kyum},
   year   = {2026},
   note   = {UCLA ECE M202A, Project 1}
 }</pre>
+      <p class="copy">Code: <a href="https://github.com/hyunkyumkim/seeing-together">github.com/hyunkyumkim/seeing-together</a> · Checkpoint slides: <a href="P01_Checkpoint.pdf">P01_Checkpoint.pdf</a></p>
+    </div>
   </div>
 </section>
 </main>
@@ -322,5 +422,11 @@
 <footer class="foot">
   <div class="wrap">UCLA ECE M202A · Project 1 · Khang Nguyen and Hyun Kyum Kim</div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
 </body>
 </html>
