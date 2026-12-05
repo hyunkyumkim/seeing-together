@@ -105,12 +105,12 @@
     <h2 class="hx">One move, one question, one desk.</h2>
     <p class="lede">A real run in our lab, condensed to one minute. The glasses see the orange bottle carried from Khang's desk to Joseph's desk while the Go2 is elsewhere. Three minutes later someone asks the robot where the bottle is. The robot goes straight to the right desk and confirms it: 51.7 s, first desk checked.</p>
     <figure class="demo reveal">
-      <video controls playsinline preload="metadata" poster="assets/video/demo_poster.jpg" width="1920" height="1080">
+      <video controls playsinline preload="metadata" poster="assets/video/demo_poster.jpg" width="1820" height="1024">
         <source src="assets/video/demo.mp4" type="video/mp4">
         Your browser cannot play this video. <a href="assets/video/demo.mp4">Download the demo (MP4)</a>.
       </video>
     </figure>
-    <ol class="demo-steps">
+    <ol class="demo-steps" aria-label="Chapters">
       <li><button type="button" class="seek" data-t="6" style="--c: var(--human)">0:06</button><span>The glasses see the bottle carried away; at 0:21 the move is written to shared memory (14:30:19).</span></li>
       <li><button type="button" class="seek" data-t="25" style="--c: var(--human)">0:25</button><span>"Where is the orange bottle?" The robot's own memory still says Khang's desk.</span></li>
       <li><button type="button" class="seek" data-t="29" style="--c: var(--agent)">0:29</button><span>The agent reads the shared memory and drives 9.5 m to Joseph's desk (shown about 3× faster).</span></li>

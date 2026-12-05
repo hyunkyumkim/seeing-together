@@ -267,12 +267,30 @@
   function demoSeek() {
     var v = document.querySelector("#demo video");
     if (!v) return;
-    document.querySelectorAll(".seek").forEach(function (b) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(".seek"));
+    var items = btns.map(function (b) {
+      var li = b.closest("li");
+      li.style.setProperty("--c", b.style.getPropertyValue("--c"));
+      return { li: li, t: +b.getAttribute("data-t") };
+    });
+    btns.forEach(function (b) {
       b.addEventListener("click", function () {
         v.currentTime = +b.getAttribute("data-t");
         v.play();
       });
     });
+    function update() {
+      var t = v.currentTime, end = v.duration || 60;
+      items.forEach(function (it, i) {
+        var t1 = i + 1 < items.length ? items[i + 1].t : end;
+        var on = t >= it.t && t < t1 && (t > 0 || !v.paused);
+        var p = t <= it.t ? 0 : t >= t1 ? 100 : (t - it.t) / (t1 - it.t) * 100;
+        it.li.classList.toggle("active", on);
+        it.li.style.setProperty("--p", (t > 0 ? p : 0) + "%");
+      });
+    }
+    v.addEventListener("timeupdate", update);
+    v.addEventListener("seeked", update);
   }
 
   srChart(); stChart(); poseChart(); demoSeek();
