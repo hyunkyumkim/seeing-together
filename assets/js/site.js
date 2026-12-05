@@ -264,6 +264,17 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
 
-  srChart(); stChart(); poseChart();
+  function demoSeek() {
+    var v = document.querySelector("#demo video");
+    if (!v) return;
+    document.querySelectorAll(".seek").forEach(function (b) {
+      b.addEventListener("click", function () {
+        v.currentTime = +b.getAttribute("data-t");
+        v.play();
+      });
+    });
+  }
+
+  srChart(); stChart(); poseChart(); demoSeek();
   reveals(); counters(); nav(); lightbox();
 })();

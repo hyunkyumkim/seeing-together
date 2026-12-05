@@ -18,6 +18,7 @@
   <a class="nav-title" href="#top"><span class="dot-logo" aria-hidden="true"></span>Seeing Together</a>
   <div class="nav-links">
     <a href="#idea">Idea</a>
+    <a href="#demo">Demo</a>
     <a href="#how">How it works</a>
     <a href="#system">System</a>
     <a href="#journey">Evaluation</a>
@@ -36,7 +37,12 @@
     <p class="kicker">UCLA ECE M202A · Fall 2026 · Project 1</p>
     <h1>Seeing <span class="grad">Together</span></h1>
     <p class="hero-sub">Smart glasses and a robot dog share one time-stamped object memory, so the robot can find things it <b>never saw being moved</b>.</p>
-    <p class="authors">Khang Nguyen &nbsp;·&nbsp; Hyun Kyum Kim</p>
+    <div class="authors">
+      <p class="lead-authors">Khang Nguyen &nbsp;·&nbsp; Hyun Kyum Kim</p>
+      <p class="collab"><span>Collaborators</span> Gaofeng Dong &nbsp;·&nbsp; Oliver Wang</p>
+      <p class="collab"><span>Advisor</span> Prof. Mani Srivastava</p>
+      <p class="affil">University of California, Los Angeles</p>
+    </div>
     <div class="hero-cta">
       <a class="btn primary" href="#results">See the results</a>
       <a class="btn" href="https://github.com/hyunkyumkim/seeing-together">Code on GitHub</a>
@@ -89,6 +95,27 @@
       <p class="eyebrow small">Research question</p>
       <p>Can a robot find objects more often, and faster, when it keeps a <b>shared, time-stamped, object-level memory</b> built from both human smart glasses and its own observations?</p>
     </div>
+  </div>
+</section>
+
+<!-- ============ LIVE DEMO ============ -->
+<section class="sec dark" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Live demo · Dec 3, 2026</p>
+    <h2 class="hx">One move, one question, one desk.</h2>
+    <p class="lede">A real run in our lab, condensed to one minute. The glasses see the orange bottle carried from Khang's desk to Joseph's desk while the Go2 is elsewhere. Three minutes later someone asks the robot where the bottle is. The robot goes straight to the right desk and confirms it: 51.7 s, first desk checked.</p>
+    <figure class="demo reveal">
+      <video controls playsinline preload="metadata" poster="assets/video/demo_poster.jpg" width="1920" height="1080">
+        <source src="assets/video/demo.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="assets/video/demo.mp4">Download the demo (MP4)</a>.
+      </video>
+    </figure>
+    <ol class="demo-steps">
+      <li><button type="button" class="seek" data-t="6" style="--c: var(--human)">0:06</button><span>The glasses see the bottle carried away; at 0:21 the move is written to shared memory (14:30:19).</span></li>
+      <li><button type="button" class="seek" data-t="25" style="--c: var(--human)">0:25</button><span>"Where is the orange bottle?" The robot's own memory still says Khang's desk.</span></li>
+      <li><button type="button" class="seek" data-t="29" style="--c: var(--agent)">0:29</button><span>The agent reads the shared memory and drives 9.5 m to Joseph's desk (shown about 3× faster).</span></li>
+      <li><button type="button" class="seek" data-t="46" style="--c: var(--agent)">0:46</button><span>The live camera view matches the reference photo: found.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -399,7 +426,8 @@
       <pre class="cite">@misc{nguyen2026seeingtogether,
   title  = {Seeing Together: Smart Glasses-Augmented
             Spatial Memory for Human-Robot Collaboration},
-  author = {Nguyen, Khang and Kim, Hyun Kyum},
+  author = {Nguyen, Khang and Kim, Hyun Kyum and Dong, Gaofeng
+            and Wang, Oliver and Srivastava, Mani},
   year   = {2026},
   note   = {UCLA ECE M202A, Project 1}
 }</pre>
@@ -410,7 +438,7 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">UCLA ECE M202A · Project 1 · Khang Nguyen and Hyun Kyum Kim</div>
+  <div class="wrap">UCLA ECE M202A · Project 1 · Khang Nguyen and Hyun Kyum Kim, with Gaofeng Dong and Oliver Wang · Advisor: Prof. Mani Srivastava</div>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
