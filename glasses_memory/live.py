@@ -36,8 +36,12 @@ def draw(view, found, writer, events):
         cv2.putText(view, f"{tag_id} {label}", tuple(c[0].astype(int)), cv2.FONT_HERSHEY_SIMPLEX, 0.4, color, 1)
     y = 18
     for e in events:
-        txt = (f"{e['object_id']} -> {e['to']}" if e["type"] == "moved"
-               else f"{e['object_id']} @ {e['place_id']} ({e['rule']}{', imu' if e.get('imu') else ''})")
+        if e["type"] == "moved":
+            txt = f"{e['object_id']} -> {e['to']}"
+        elif e["type"] == "candidate":
+            txt = f"{e['object_id']} -> {e['to']}? (checking)"
+        else:
+            txt = f"{e['object_id']} @ {e.get('place_id')} ({e.get('rule')}{', imu' if e.get('imu') else ''})"
         cv2.putText(view, txt, (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 255) if e["type"] == "moved" else (255, 255, 0), 1)
         y += 16
 
@@ -117,7 +121,10 @@ def main():
                     recent = events[-6:]
                     log.flush()
                 if w.dirty and not args.dry_run and time.time() - last_save >= args.save_every:
-                    w.save(out)
+                    try:
+                        w.save(out)
+                    except OSError as err:          # file busy: keep the change, try again next frame
+                        print(f"save failed ({err}); retrying")
                     last_save = time.time()
                 if not args.no_window:
                     view = frame.copy()
@@ -128,16 +135,22 @@ def main():
                 if k == ord("q"):
                     break
                 if k == ord("s") and not args.dry_run:
-                    w.save(out)
-                    print(f"saved {out}")
+                    try:
+                        w.save(out)
+                        print(f"saved {out}")
+                    except OSError as err:
+                        print(f"save failed ({err})")
             elif frame is None:
                 time.sleep(0.005)
     except KeyboardInterrupt:
         pass
     finally:
         if w.dirty and not args.dry_run:
-            w.save(out)
-            print(f"saved {out}")
+            try:
+                w.save(out)
+                print(f"saved {out}")
+            except OSError as err:
+                print(f"final save failed ({err}); the last changes are only in {args.log}")
         log.close()
         cv2.destroyAllWindows()
 

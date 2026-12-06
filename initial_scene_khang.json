@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "frame_id": "map",
+ "maps": {
+  "frame_id": "map",
+  "grid_npz": "/home/khang/seeing-together/robot_stack/go2_maps/lab.grid.npz",
+  "occupancy_pgm": "/home/khang/seeing-together/robot_stack/go2_maps/lab.pgm",
+  "occupancy_yaml": "/home/khang/seeing-together/robot_stack/go2_maps/lab.yaml",
+  "places_json": "/home/khang/seeing-together/robot_stack/go2_maps/lab.places.json",
+  "origin_m": [
+   -25.0,
+   -25.0
+  ],
+  "resolution_m": 0.05
+ },
+ "places": {
+  "desk_khang": {
+   "place_id": "desk_khang",
+   "name": "Khang's desk",
+   "pose": {
+    "x": 4.559,
+    "y": 0.205,
+    "yaw_deg": -18.0
+   },
+   "navigation_goal": {
+    "x": 3.271,
+    "y": 0.352,
+    "yaw_deg": -13.1
+   },
+   "region": [
+    [
+     4.159,
+     -0.19500000000000003
+    ],
+    [
+     4.9590000000000005,
+     -0.19500000000000003
+    ],
+    [
+     4.9590000000000005,
+     0.605
+    ],
+    [
+     4.159,
+     0.605
+    ]
+   ],
+   "object_ids": [
+    "grey_car",
+    "orange_bottle"
+   ]
+  },
+  "desk_oliver": {
+   "place_id": "desk_oliver",
+   "name": "Oliver's desk",
+   "pose": {
+    "x": 0.536,
+    "y": -1.594,
+    "yaw_deg": -82.1
+   },
+   "navigation_goal": {
+    "x": 0.541,
+    "y": -0.033,
+    "yaw_deg": -56.0
+   },
+   "region": [
+    [
+     0.136,
+     -1.9940000000000002
+    ],
+    [
+     0.936,
+     -1.9940000000000002
+    ],
+    [
+     0.936,
+     -1.194
+    ],
+    [
+     0.136,
+     -1.194
+    ]
+   ],
+   "object_ids": [
+    "red_box",
+    "white_bottle"
+   ]
+  },
+  "desk_kang": {
+   "place_id": "desk_kang",
+   "name": "Kang's desk",
+   "pose": {
+    "x": 4.632,
+    "y": 2.047,
+    "yaw_deg": 90.5
+   },
+   "navigation_goal": {
+    "x": 4.171,
+    "y": 1.25,
+    "yaw_deg": 117.7
+   },
+   "region": [
+    [
+     4.231999999999999,
+     1.6470000000000002
+    ],
+    [
+     5.032,
+     1.6470000000000002
+    ],
+    [
+     5.032,
+     2.447
+    ],
+    [
+     4.231999999999999,
+     2.447
+    ]
+   ],
+   "object_ids": [
+    "wooden_bottle"
+   ]
+  },
+  "desk_joseph": {
+   "place_id": "desk_joseph",
+   "name": "Joseph's desk",
+   "pose": {
+    "x": 1.826,
+    "y": 2.382,
+    "yaw_deg": -79.3
+   },
+   "navigation_goal": {
+    "x": 0.599,
+    "y": 3.596,
+    "yaw_deg": -35.1
+   },
+   "region": [
+    [
+     1.4260000000000002,
+     1.9820000000000002
+    ],
+    [
+     2.226,
+     1.9820000000000002
+    ],
+    [
+     2.226,
+     2.782
+    ],
+    [
+     1.4260000000000002,
+     2.782
+    ]
+   ],
+   "object_ids": [
+    "green_bottle"
+   ]
+  }
+ },
+ "objects": {
+  "grey_car": {
+   "object_id": "grey_car",
+   "category": "toy",
+   "name": "grey car toy",
+   "pose_3d": null,
+   "place_id": "desk_khang",
+   "last_seen": 0.0,
+   "status": "unknown",
+   "observation_ids": []
+  },
+  "orange_bottle": {
+   "object_id": "orange_bottle",
+   "category": "bottle",
+   "name": "orange bottle",
+   "pose_3d": null,
+   "place_id": "desk_khang",
+   "last_seen": 0.0,
+   "status": "unknown",
+   "observation_ids": []
+  },
+  "red_box": {
+   "object_id": "red_box",
+   "category": "box",
+   "name": "red rectangular box",
+   "pose_3d": null,
+   "place_id": "desk_oliver",
+   "last_seen": 0.0,
+   "status": "unknown",
+   "observation_ids": []
+  },
+  "white_bottle": {
+   "object_id": "white_bottle",
+   "category": "bottle",
+   "name": "white bottle",
+   "pose_3d": null,
+   "place_id": "desk_oliver",
+   "last_seen": 0.0,
+   "status": "unknown",
+   "observation_ids": []
+  },
+  "wooden_bottle": {
+   "object_id": "wooden_bottle",
+   "category": "bottle",
+   "name": "wooden bottle",
+   "pose_3d": null,
+   "place_id": "desk_kang",
+   "last_seen": 0.0,
+   "status": "unknown",
+   "observation_ids": []
+  },
+  "green_bottle": {
+   "object_id": "green_bottle",
+   "category": "bottle",
+   "name": "green bottle",
+   "pose_3d": null,
+   "place_id": "desk_joseph",
+   "last_seen": 0.0,
+   "status": "unknown",
+   "observation_ids": []
+  }
+ },
+ "observations": {}
+}

@@ -89,7 +89,7 @@ class GlassesMemoryWriter:
         # IMU fix: rotation from the IMU's device axes to the (rotated) camera axes, or None = off
         self.R_ci = None if imu_axes is None else np.array(imu_axes["R_imu_to_cam"], dtype=np.float64)
         self.detector = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(DICT))
-        self._pending = {}       # object_id -> (place_id, count)
+        self._pending = {}       # object_id -> (place_id, count, first_t)
         self._last_obs = {}      # object_id -> timestamp of last stored observation
         self._seq = 0
         self.dirty = False
@@ -182,7 +182,11 @@ class GlassesMemoryWriter:
             obj = self.graph.objects.get(s.object_id)
             if obj is None:
                 continue
-            moved_to = self._confirm(s.object_id, s.place_id, obj.place_id)
+            moved_to, started, pend = self._confirm(s.object_id, s.place_id, obj.place_id, timestamp)
+            if started:
+                # first frame that puts the object on another desk: start of the confirmation delay
+                events.append({"type": "candidate", "object_id": s.object_id, "t": timestamp,
+                               "from": obj.place_id, "to": s.place_id, "rule": s.rule})
             due = timestamp - self._last_obs.get(s.object_id, -1e18) >= self.min_obs_interval_s
             if due or moved_to:
                 self._store(s, timestamp)
@@ -194,21 +198,29 @@ class GlassesMemoryWriter:
                 self.graph.move_object(s.object_id, moved_to)
                 self.dirty = True
                 events.append({"type": "moved", "object_id": s.object_id, "t": timestamp,
-                               "from": old, "to": moved_to})
+                               "from": old, "to": moved_to, "frames": pend[1],
+                               "confirm_s": round(timestamp - pend[2], 3)})
         return events
 
-    def _confirm(self, object_id, place_id, current):
-        """Return the new desk once it has been seen confirm_frames times in a row."""
+    def _confirm(self, object_id, place_id, current, timestamp):
+        """Track a possible desk change; commit it after confirm_frames frames in a row.
+
+        Returns (moved_to, started, pending): moved_to is the new desk on the committing frame
+        (else None), started is True on the first frame of a new candidate desk, pending is
+        (place_id, count, first_t) of the candidate just updated or committed."""
         if place_id is None or place_id == current:
             self._pending.pop(object_id, None)
-            return None
-        prev, n = self._pending.get(object_id, (None, 0))
-        n = n + 1 if prev == place_id else 1
-        self._pending[object_id] = (place_id, n)
+            return None, False, None
+        prev, n, t0 = self._pending.get(object_id, (None, 0, timestamp))
+        started = prev != place_id
+        if started:
+            n, t0 = 0, timestamp
+        n += 1
+        self._pending[object_id] = (place_id, n, t0)
         if n >= self.confirm_frames:
             self._pending.pop(object_id, None)
-            return place_id
-        return None
+            return place_id, started, (place_id, n, t0)
+        return None, started, (place_id, n, t0)
 
     def _store(self, s, timestamp):
         self._seq += 1
@@ -224,12 +236,22 @@ class GlassesMemoryWriter:
         self.dirty = True
 
     # ----- persistence -----------------------------------------------------
-    def save(self, path):
-        """Write atomically so a reader (the Go2 agent) never sees a half-written file."""
+    def save(self, path, retries=40, wait_s=0.05):
+        """Write atomically so a reader (the Go2 agent) never sees a half-written file.
+
+        On Windows the rename fails while another program (e.g. push_scene.ps1 copying the file)
+        has it open, so retry for up to retries * wait_s seconds."""
         path = Path(path)
         tmp = path.with_suffix(path.suffix + ".tmp")
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(self.graph.to_dict(), f, indent=1)
-        os.replace(tmp, path)
+        for k in range(retries):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if k == retries - 1:
+                    raise
+                time.sleep(wait_s)
         self.dirty = False
         return path

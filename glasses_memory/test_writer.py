@@ -158,6 +158,10 @@ class Moves(unittest.TestCase):
         moved = [e for e in events if e["type"] == "moved"]
         self.assertEqual(len(moved), 1)
         self.assertEqual((moved[0]["from"], moved[0]["to"]), ("desk_khang", "desk_oliver"))
+        cand = [e for e in events if e["type"] == "candidate"]
+        self.assertEqual(len(cand), 1)
+        self.assertEqual(cand[0]["t"], 1000.0)
+        self.assertEqual((moved[0]["frames"], moved[0]["confirm_s"]), (5, 4.0))
         found = self.s.graph.where_is("grey_car")
         self.assertEqual(found["place"].place_id, "desk_oliver")
         self.assertEqual(found["object"].last_seen, 1004.0)
