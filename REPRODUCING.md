@@ -37,7 +37,7 @@ fails with `No module named 'memory_unmerge'`.
 
 ### 1.2 Statistics from the saved per-question results
 
-The table and p-values in the README and on slides 10–11 come from
+The table and p-values in the README and on slides 12–13 come from
 `assets/results/per_question_results.csv` (one row per object question: success and search time for
 both conditions). To recompute them:
 
@@ -140,10 +140,8 @@ under `robot_stack/qwen_agent/runs/<time>_find_moved/`.
   - Easy: 1 object moved to 1 desk (6 tasks).
   - Hard: 2–3 objects moved, or 1 object moved twice (8 tasks, 12 questions).
 - **Conditions.** Both use the same agent, map, robot and tasks.
-  - Robot-only: the agent reads the scene graph recorded during mapping, never updated.
-  - Ours: the agent reads the scene graph updated live by the glasses.
-
-  > TODO (Khang): give the exact scene file or `GO2_SCENE` value used for the robot-only runs.
+  - Robot-only: the agent reads the starting layout (`initial_scene_khang.json`), which the glasses never update.
+  - Ours: the agent reads `live_scene.json`, which the glasses update during the task (`GO2_SCENE` on the robot PC).
 - **Runs.** One physical run per question and condition.
 
 For each task:

@@ -6,7 +6,9 @@ UCLA ECE M202A, Fall 2026 (Project 1)
 
 **Project page:** [hyunkyumkim.github.io/seeing-together](https://hyunkyumkim.github.io/seeing-together/) (`index.html` in this repo)
 **Demo video:** [assets/video/demo.mp4](assets/video/demo.mp4) (1 min, Dec 3, 2026)
+**Final slides:** [docs/slides/final-presentation.pdf](docs/slides/final-presentation.pdf) (Dec 8, 2026; source in [docs/slides/](docs/slides/))
 **Checkpoint slides:** [P01_Checkpoint.pdf](P01_Checkpoint.pdf) (Nov 10, 2026)
+**Reproducing:** [REPRODUCING.md](REPRODUCING.md) · **Contributions:** [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 
 ![Seeing Together: one task, start to finish](assets/figures/teaser.gif)
 
