@@ -37,8 +37,9 @@
 <rect x="32.0" y="484.0" width="660.0" height="58.0" rx="10" fill="#FDF3E1" stroke="none" stroke-width="0"/>
 <text x="52.0" y="522.0" font-size="25" fill="#1E2430" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="start"><tspan font-style="italic">T</tspan><tspan baseline-shift="-28%" font-size="17" font-style="italic">MC</tspan><tspan> = </tspan><tspan font-style="italic">T</tspan><tspan baseline-shift="-28%" font-size="17" font-style="italic">MA</tspan><tspan> </tspan><tspan font-style="italic">T</tspan><tspan baseline-shift="-28%" font-size="17" font-style="italic">CA</tspan><tspan baseline-shift="38%" font-size="17">−1</tspan></text>
 <text x="240.0" y="522.0" font-size="25" fill="#1E2430" font-family="'Liberation Serif', 'Times New Roman', serif" text-anchor="start"><tspan font-style="italic">p</tspan><tspan baseline-shift="-28%" font-size="17" font-style="italic">M</tspan><tspan> = </tspan><tspan font-style="italic">T</tspan><tspan baseline-shift="-28%" font-size="17" font-style="italic">MC</tspan><tspan> </tspan><tspan font-style="italic">p</tspan><tspan baseline-shift="-28%" font-size="17" font-style="italic">C</tspan></text>
-<text x="678.0" y="508.0" font-size="15" fill="#1E2430" font-weight="400" text-anchor="end">desk ∋ (x, y), else nearest ≤ 1 m</text>
-<text x="678.0" y="530.0" font-size="15" fill="#1E2430" font-weight="400" text-anchor="end">commit after 5 agreeing frames</text>
+<text x="678.0" y="501.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="end">desk: anchor desk in view (≤ 1 m)</text>
+<text x="678.0" y="517.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="end">→ region ∋ (x, y) → nearest ≤ 1 m</text>
+<text x="678.0" y="533.0" font-size="14" fill="#1E2430" font-weight="400" text-anchor="end">commit after 5 agreeing frames</text>
 <rect x="728.0" y="12.0" width="700.0" height="540.0" rx="14" fill="#fff" stroke="#D5DBE3" stroke-width="1.4"/>
 <text x="748.0" y="50.0" font-size="23" fill="#1E2430" font-weight="700" text-anchor="start">(b)</text>
 <text x="790.0" y="50.0" font-size="23" fill="#1E2430" font-weight="700" text-anchor="start">Shared scene graph update</text>

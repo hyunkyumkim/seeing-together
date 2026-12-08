@@ -5,6 +5,7 @@
 .venv/
 __pycache__/
 *.pyc
+*.whl
 
 # OS / editors
 .DS_Store
@@ -17,3 +18,4 @@ robot_stack/qwen_agent/runs/
 # camera-test: raw photos (they show the tester's screen) and generated tag images
 camera-test/tagphotos/
 camera-test/tag_*.png
+report/

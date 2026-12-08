@@ -174,7 +174,5 @@ For every expected move, it reports `confirm_s` (first frame on the new desk →
   robot's map first.
 - The robot side assumes our lab network (dog at `172.17.39.82`) and the Docker image described in
   `robot_stack/README.md`.
-- The agent runs behind the reported numbers (`robot_stack/qwen_agent/runs/`) are not in the repository.
-
-  > TODO (Khang): add them or say where they are kept.
+- The agent runs behind the reported numbers (`robot_stack/qwen_agent/runs/`) are not in the repository because of the large storage consumption.
 - With one run per question, the results carry no run-to-run variance.

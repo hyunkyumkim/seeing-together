@@ -20,8 +20,6 @@ Collaborators: Gaofeng Dong, Oliver Wang. Advisor: Prof. Mani Srivastava.
 
 ## Khang Nguyen — robot side, shared memory and evaluation
 
-> TODO (Khang): check and correct this section.
-
 | Area | Work | Where |
 |---|---|---|
 | Robot stack | Go2 driver over WebRTC in Docker (ROS 2 Humble), web console with safety lease and STOP, L515 receiver | `robot_stack/`, `robot_stack/controller/`, `robot_stack/l515/` |
