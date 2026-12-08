@@ -13,13 +13,35 @@ root unless a step says otherwise.
 
 ## 0. Setup
 
-- Python 3.10 or newer on the laptop.
+### Tested environment
+
+| Machine | OS | Runtime | Used for |
+|---|---|---|---|
+| Laptop (glasses side) | Windows, PowerShell | Python 3.10+ in a venv, `requirements.txt` (OpenCV with contrib, NumPy); adb from Android platform tools | Glasses receivers, localization, scene-graph writer, push script, unit tests |
+| Robot PC | Linux host with Docker image `rosrobot:latest` (Ubuntu 22.04, ROS 2 Humble) | Conda env `qwen_agent` (Python 3.10, PyTorch with CUDA 12.6, transformers) | Go2 driver, console, mapping, navigation, agent |
+| Glasses | RayNeo X3 Pro (Android) | Kotlin activities built in Android Studio (project `ImuStream`) | Camera and IMU streaming |
+| Robot | Unitree Go2 (WebRTC); optional RealSense L515 on a Raspberry Pi 4 | `go2_robot_sdk` in Docker | Mapping, driving, camera check |
+
+The unit tests and the replays in section 1 were also run on Linux with Python 3 and OpenCV 5.0.
+macOS is untested.
+
+### Install
+
 - `pip install -r requirements.txt` (OpenCV with contrib, NumPy).
 - To recompute the statistics in Level 1, also run `pip install scipy`.
 - The agent runs in its own conda environment on the robot PC. Create it once with
-  `robot_stack/qwen_agent/setup_env.sh`.
+  `robot_stack/qwen_agent/setup_env.sh`. It downloads the Qwen3-VL-8B-Instruct weights from
+  Hugging Face (about 17 GB) and needs an NVIDIA GPU to run them locally.
+- GPT-4o (the model used in the lab runs) is a paid OpenAI API. It needs `OPENAI_API_KEY` in the
+  environment or in `robot_stack/.env`, which is not committed.
 - The robot stack runs in Docker (ROS 2 Humble). See `robot_stack/README.md`.
 - On Windows, set `$env:ADB_LIBUSB="1"` before you control the glasses over adb.
+
+### Physical runs vs replay
+
+Sections 1.1–1.3 need no hardware: they run unit tests or recompute results from data saved in
+this repository. Sections 2–4 are physical-device experiments. Their saved outputs are listed in
+"Where each result comes from" below, so they can be inspected without the hardware.
 
 ## 1. No hardware
 
@@ -61,6 +83,61 @@ EOF
 
 Expected output: success 4/18 vs 13/18, mean time 81.4 vs 48.3 s, Wilcoxon p = 0.094 (easy),
 0.005 (hard) and < 0.001 (all), McNemar p = 0.022.
+
+### 1.3 Replay the tag-pose and IMU-tilt measurements from saved frames
+
+The frames captured with the glasses are in `pose-test/poses/` (9 positions × 3 placements × 20
+frames) and `pose-test/poses_imu/`, with the camera intrinsics in `pose-test/camera.json`. These
+commands recompute the tables from them, without the glasses (about 1 minute each):
+
+```bash
+cd pose-test
+python tag_pose.py --tag-mm 150 --spacing-cm 20          # writes pose_summary.csv, pose_frames.csv
+python imu_tilt.py --tag-mm 150 --spacing-cm 20 --ids 2 3 # writes imu_summary.csv, imu_frames.csv
+```
+
+Expected: one tag vs two tags at 2 m / 30° gives 120.4 cm vs 6.1 cm mean position error; the IMU
+fix gives 29.3 → 14.2 cm at 2 m and 72.7 → about 37 cm at 3 m. On Dec 8 the replay matched the
+committed `pose_summary.csv` exactly. With OpenCV 5.0 the 3 m IMU-fix value came out 37.9 cm
+instead of the committed 36.5 cm (the fit is iterative); all other values matched. Both commands
+overwrite the committed CSVs, so run them in a copy if you want to compare.
+
+## Where each result comes from
+
+| Reported result | Code | Input data | Output | Kind |
+|---|---|---|---|---|
+| Success 4/18 vs 13/18, search time 81.4 vs 48.3 s, Wilcoxon and McNemar p-values (README, website, slides 12–13) | Section 1.2 snippet; robot runs: `robot_stack/find_moved.sh` | Lab runs Dec 3–4 | `assets/results/per_question_results.csv`, `fig1_success_rate.pdf`, `fig2_search_time.pdf`, `results_table.tex` | Physical; stats replayable |
+| Streaming: 29.8 fps, 106 ms median, 0.8% dropped | `stream-test/stream_receiver.py` + `FrameStreamActivity.kt` | Live glasses stream, Nov 2 | `stream-test/results/` (per-frame logs and summaries) | Physical |
+| IMU ≈110 Hz, 0% loss | `imu-test/` receiver + Kotlin app | Live glasses IMU, Nov 2 | `imu-test/test.csv` | Physical |
+| One vs two tags (120 → 6 cm at 2 m / 30°) | `pose-test/tag_pose.py` | `pose-test/poses/` | `pose-test/pose_summary.csv` | Replayable (1.3) |
+| IMU tilt fix (29.3 → 14.2 cm at 2 m) | `pose-test/imu_tilt.py` | `pose-test/poses_imu/` | `pose-test/imu_summary.csv` | Replayable (1.3) |
+| Glasses → memory on the bench (1.0 cm, 0 false moves) | `glasses_memory/live.py`, `writer.py` | Tags on a monitor (`glasses_memory/screen_tags.html`) | `glasses_memory/README.md` | Physical |
+| 1,650 glasses observations in the lab runs | `glasses_memory/writer.py` | Lab runs | `live_scene.json` | Saved output |
+| Demo run (found in 51.7 s, first desk) | Full system | Lab run Dec 3 | `assets/video/demo.mp4` | Physical (video) |
+
+Seeds and data splits do not apply: there is no training, and the agent ran once per question and
+condition.
+
+## Data in this repository
+
+| File or folder | What it is | Format and units |
+|---|---|---|
+| `assets/results/per_question_results.csv` | One row per object question (18) | `question`, `task`, `object`, `scenario` (Easy/Hard), `robot_success`/`ours_success` (0/1), `robot_time_s`/`ours_time_s` (seconds, failed searches included) |
+| `pose-test/poses/`, `poses_imu/` | Raw glasses frames for the pose and IMU tests | JPEG; folder names `d<cm>_a<deg>_r<k>` give distance (cm), angle (deg) and placement |
+| `pose-test/pose_summary.csv`, `imu_summary.csv` | Per-position error summaries | Errors in cm and degrees (mean, SD, max) |
+| `pose-test/camera.json` | Glasses camera intrinsics from `calibrate.py` | OpenCV camera matrix and distortion |
+| `stream-test/results/` | Streaming and live-detection logs | CSV per frame (timestamps in ms), JSONL observations, text summaries |
+| `glasses_memory/tag_map.json` | Anchor tag poses in the robot's map | Meters and degrees in the LiDAR map frame |
+| `live_scene.json` | Shared scene graph written during the lab runs | JSON: places → objects → observations (who, time, map position in m) |
+| `initial_scene_khang.json` | Starting layout used to reset each task | Same JSON format |
+| `memory_unmerge/fixtures/initial_scene.json` | Lab fixture for the scene-graph tests | Same JSON format |
+| `robot_stack/go2_maps/` | Lab occupancy grid (5 cm) and 17 places with photos | NumPy `.npz`, JSON, JPEG |
+| `objects/` | Reference photos of the six tracked objects | JPEG |
+
+Raw lab data that is **not** in the repository: the agent run folders
+(`robot_stack/qwen_agent/runs/`, transcripts and photos; too large) and the per-task glasses logs
+(`trials/*.jsonl`, `push_log.csv`). The success and time results can be checked only through
+`per_question_results.csv` and the demo video, not re-derived from raw runs.
 
 ## 2. Glasses side
 

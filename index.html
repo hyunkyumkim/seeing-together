@@ -46,8 +46,9 @@
     <div class="hero-cta">
       <a class="btn primary" href="#results">See the results</a>
       <a class="btn" href="https://github.com/hyunkyumkim/seeing-together">Code on GitHub</a>
-      <a class="btn" href="docs/slides/final-presentation.pdf">Final slides</a>
-      <a class="btn" href="P01_Checkpoint.pdf">Checkpoint slides</a>
+      <a class="btn" href="docs/slides/final-presentation.pdf">Final slides (Dec 8)</a>
+      <a class="btn" href="docs/slides/midterm-checkpoint.pdf">Midterm checkpoint slides (Nov 10)</a>
+      <a class="btn" href="REPRODUCING.md">How to reproduce</a>
     </div>
   </div>
 
@@ -96,6 +97,27 @@
       <p class="eyebrow small">Research question</p>
       <p>Can a robot find objects more often, and faster, when it keeps a <b>shared, time-stamped, object-level memory</b> built from both human smart glasses and its own observations?</p>
     </div>
+  </div>
+</section>
+
+<!-- ============ PRIOR WORK ============ -->
+<section class="sec" id="prior">
+  <div class="wrap">
+    <p class="eyebrow">Prior work &amp; contribution</p>
+    <h2 class="hx">Robot memories update only when the robot looks again.</h2>
+    <p class="lede">Object memory for robots comes in three families. None of them lets a person's glasses update a live robot's memory in the robot's own map, which is the gap this project fills.</p>
+    <div class="table-wrap reveal">
+      <table class="results">
+        <thead><tr><th>Approach</th><th>Examples</th><th>Memory updates when…</th><th>Limitation for our task</th></tr></thead>
+        <tbody>
+          <tr><td>Static scene graphs</td><td>Hydra [1], ConceptGraphs [2], HOV-SG [3], OK-Robot [4]</td><td>The robot re-scans</td><td>Assume the world stays put after mapping</td></tr>
+          <tr><td>Dynamic robot memory</td><td>Khronos [5], DynaMem [6], ReMEmbR [7], Scene Graph Memory [8]</td><td>The robot re-observes a place</td><td>A move outside the robot's view stays invisible</td></tr>
+          <tr><td>Egocentric (wearable) memory</td><td>Ego4D [9], Lost &amp; Found [10]</td><td>The wearer sees it</td><td>Answers the wearer; Lost &amp; Found (closest) uses Aria glasses with SLAM on recorded data</td></tr>
+          <tr class="total"><td>Seeing Together (ours)</td><td>RayNeo X3 Pro + Unitree Go2</td><td>The glasses or the robot see it</td><td>No glasses SLAM: anchored to the robot's LiDAR map with tags; tested on a live robot</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede"><b>Our contribution:</b> (1) a working system in which tag-anchored smart glasses and a legged robot write into one time-stamped object memory in the robot's map; (2) a measured localization recipe for glasses without SLAM (two anchor tags plus an IMU tilt fix); (3) a controlled lab comparison in which only the memory differs; (4) code, data and the demo in the repository. Reused components: Android Camera2, OpenCV, the Unitree Go2 WebRTC driver, ROS 2, Qwen3-VL and GPT-4o.</p>
   </div>
 </section>
 
@@ -408,6 +430,35 @@
   </div>
 </section>
 
+<!-- ============ TEAM ============ -->
+<section class="sec band" id="team">
+  <div class="wrap">
+    <p class="eyebrow">Who did what</p>
+    <h2 class="hx sm">Team contributions.</h2>
+    <div class="two">
+      <div>
+        <h3>Hyun Kyum Kim: glasses side and the glasses → memory link</h3>
+        <ul class="plain">
+          <li>Glasses app on the RayNeo X3 Pro: camera and IMU streaming, with gravity attached to each frame.</li>
+          <li>Streaming tests (Nov 2), camera calibration, one-vs-two-tag pose test (Nov 18), IMU tilt fix (Dec 1).</li>
+          <li>Glasses → scene graph writer: anchor localization, desk decision, 5-frame confirmation, atomic save.</li>
+          <li>Automatic push of the scene file to the robot PC; lab trial tools; wore the glasses in the lab runs.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Khang Nguyen: robot side, shared memory and evaluation</h3>
+        <ul class="plain">
+          <li>Go2 stack over WebRTC in Docker (ROS 2), web console with safety lease and STOP.</li>
+          <li>5 cm LiDAR map of the lab, 17 named places, A* navigation.</li>
+          <li>Shared time-stamped scene graph; VLM agent (GPT-4o / Qwen3-VL-8B) with 20 tools.</li>
+          <li>Lab task design, robot runs for both conditions, result analysis, this website and the demo video.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">Together: tag boards and object setup, end-to-end trials (Dec 3–4), checkpoint and final presentations. Details: <a href="CONTRIBUTIONS.md">CONTRIBUTIONS.md</a>. Collaborators: Gaofeng Dong, Oliver Wang. Advisor: Prof. Mani Srivastava.</p>
+  </div>
+</section>
+
 <!-- ============ SCOPE + CITE ============ -->
 <section class="sec" id="cite">
   <div class="wrap two">
@@ -419,6 +470,8 @@
         <li>The glasses localize only from tags; no visual SLAM on the glasses.</li>
         <li>One room, one wearer, a small predefined set of objects.</li>
         <li>Heading error at 3 m head-on remains; we place two tags per desk and prefer oblique views.</li>
+        <li>Shared memory still missed 5 of 18 questions (robot-only found 2 of those); we have not yet diagnosed each failure from the logs.</li>
+        <li>One physical run per question and condition, so there is no run-to-run variance.</li>
       </ul>
     </div>
     <div>
@@ -432,7 +485,20 @@
   year   = {2026},
   note   = {UCLA ECE M202A, Project 1}
 }</pre>
-      <p class="copy">Code: <a href="https://github.com/hyunkyumkim/seeing-together">github.com/hyunkyumkim/seeing-together</a> · Final slides: <a href="docs/slides/final-presentation.pdf">final-presentation.pdf</a> · Checkpoint slides: <a href="P01_Checkpoint.pdf">P01_Checkpoint.pdf</a> · <a href="REPRODUCING.md">Reproducing</a> · <a href="CONTRIBUTIONS.md">Contributions</a></p>
+      <p class="copy">Code: <a href="https://github.com/hyunkyumkim/seeing-together">github.com/hyunkyumkim/seeing-together</a> · Reproduction steps: <a href="REPRODUCING.md">REPRODUCING.md</a> · Contributions: <a href="CONTRIBUTIONS.md">CONTRIBUTIONS.md</a> · Slides: <a href="docs/slides/final-presentation.pdf">final presentation (Dec 8, 2026)</a>, <a href="docs/slides/midterm-checkpoint.pdf">midterm checkpoint (Nov 10, 2026)</a> (PDF and .pptx in <a href="https://github.com/hyunkyumkim/seeing-together/tree/main/docs/slides">docs/slides</a>) · Demo video: <a href="assets/video/demo.mp4">demo.mp4</a> · Results: <a href="assets/results/per_question_results.csv">per-question CSV</a></p>
+      <p class="eyebrow small" style="margin-top:24px">References</p>
+      <ol class="plain refs">
+        <li>N. Hughes, Y. Chang, L. Carlone. Hydra: A real-time spatial perception system for 3D scene graph construction and optimization. RSS 2022. <a href="https://arxiv.org/abs/2201.13360">arXiv:2201.13360</a></li>
+        <li>Q. Gu et al. ConceptGraphs: Open-vocabulary 3D scene graphs for perception and planning. ICRA 2024. <a href="https://arxiv.org/abs/2309.16650">arXiv:2309.16650</a></li>
+        <li>A. Werby et al. Hierarchical open-vocabulary 3D scene graphs for language-grounded robot navigation (HOV-SG). RSS 2024. <a href="https://arxiv.org/abs/2403.17846">arXiv:2403.17846</a></li>
+        <li>P. Liu et al. OK-Robot: What really matters in integrating open-knowledge models for robotics. 2024. <a href="https://arxiv.org/abs/2401.12202">arXiv:2401.12202</a></li>
+        <li>L. Schmid et al. Khronos: A unified approach for spatio-temporal metric-semantic SLAM in dynamic environments. RSS 2024. <a href="https://arxiv.org/abs/2402.13817">arXiv:2402.13817</a></li>
+        <li>P. Liu et al. DynaMem: Online dynamic spatio-semantic memory for open world mobile manipulation. 2024. <a href="https://arxiv.org/abs/2411.04999">arXiv:2411.04999</a></li>
+        <li>A. Anwar et al. ReMEmbR: Building and reasoning over long-horizon spatio-temporal memory for robot navigation. 2024. <a href="https://arxiv.org/abs/2409.13682">arXiv:2409.13682</a></li>
+        <li>A. Kurenkov et al. Modeling dynamic environments with Scene Graph Memory. ICML 2023. <a href="https://arxiv.org/abs/2305.17537">arXiv:2305.17537</a></li>
+        <li>K. Grauman et al. Ego4D: Around the world in 3,000 hours of egocentric video. CVPR 2022. <a href="https://arxiv.org/abs/2110.07058">arXiv:2110.07058</a></li>
+        <li>T. Behrens, R. Zurbrügg, M. Pollefeys, Z. Bauer, H. Blum. Lost &amp; Found: Tracking changes from egocentric observations in 3D dynamic scene graphs. IEEE RA-L 2025. <a href="https://arxiv.org/abs/2411.19162">arXiv:2411.19162</a></li>
+      </ol>
     </div>
   </div>
 </section>

@@ -6,9 +6,8 @@ UCLA ECE M202A, Fall 2026 (Project 1)
 
 **Project page:** [hyunkyumkim.github.io/seeing-together](https://hyunkyumkim.github.io/seeing-together/) (`index.html` in this repo)
 **Demo video:** [assets/video/demo.mp4](assets/video/demo.mp4) (1 min, Dec 3, 2026)
-**Final slides:** [docs/slides/final-presentation.pdf](docs/slides/final-presentation.pdf) (Dec 8, 2026; source in [docs/slides/](docs/slides/))
-**Checkpoint slides:** [P01_Checkpoint.pdf](P01_Checkpoint.pdf) (Nov 10, 2026)
-**Reproducing:** [REPRODUCING.md](REPRODUCING.md) · **Contributions:** [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
+**Slides:** [final presentation (Dec 8, 2026)](docs/slides/final-presentation.pdf) · [midterm checkpoint (Nov 10, 2026)](docs/slides/midterm-checkpoint.pdf) · PDFs and `.pptx` sources in [docs/slides/](docs/slides/)
+**Reproducing:** [REPRODUCING.md](REPRODUCING.md) (install, smoke tests, replay from saved data, full lab runs, where each result comes from) · **Contributions:** [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 
 ![Seeing Together: one task, start to finish](assets/figures/teaser.gif)
 
@@ -181,6 +180,8 @@ What remains after the IMU fix is sideways (heading) error, which gravity cannot
 - The glasses localize only from tags (no visual SLAM), so an observation needs an anchor in view.
 - One room, one wearer, six objects.
 - Heading error remains at long head-on distances; two tags per desk and oblique views keep it small in practice.
+- Shared memory still missed 5 of the 18 questions (robot-only found 2 of those); we have not diagnosed each failure from the logs.
+- One physical run per question and condition, so there is no run-to-run variance.
 
 ## Repository layout
 
@@ -191,17 +192,22 @@ What remains after the IMU fix is sideways (heading) error, which gravity cannot
 | `imu-test/` | Glasses IMU streaming over Wi-Fi: Kotlin app, laptop receiver, 20 s logs |
 | `camera-test/` | Glasses camera access and AprilTag detection: Kotlin capture activity, tag scripts, results |
 | `pose-test/` | Camera calibration, tag pose accuracy (one vs two tags), and IMU tilt test, with ground truth and raw frames |
-| `glasses_memory/` | Glasses → scene graph writer: geometry, live runner, tag map, printable tags, tests |
+| `glasses_memory/` | Glasses → scene graph writer: geometry, live runner (`live.py`), tag map, printable tags, tests; push to the robot PC (`push_scene.ps1`) and lab trial tools (`run_trial.ps1`, `trial_report.py`) |
 | `memory_unmerge/` | Persistent shared scene graph (places, objects, observations), lab fixture, tests |
 | `memory/` | First shared-memory prototype (schema, store, tests) |
 | `robot_stack/` | Go2 stack: driver (Docker/ROS 2), dashboard, mapper, navigation, L515 receiver, lab map and places |
-| `robot_stack/qwen_agent/` | VLM agent (Qwen / GPT-4o), tools, prompts, `find_moved.py`; per-run transcripts in `runs/` |
+| `robot_stack/qwen_agent/` | VLM agent (Qwen / GPT-4o), tools, prompts, `find_moved.py`; per-run transcripts go to `runs/` (not committed, too large) |
 | `objects/` | Reference photos of the tracked objects |
 | `map_vis/` | Lab map renders and the mapping animation |
 | `live_scene.json` | Scene graph written during the lab runs |
 | `evidence_milestone2/` | Feasibility evidence PDFs (Nov 2) |
 | `android/` | `AndroidManifest.xml` of the glasses app (project `ImuStream`, package `com.example.imustream`) |
 | `requirements.txt` | Python packages for the laptop scripts |
+| `docs/slides/` | Midterm checkpoint and final presentation slides (PDF and `.pptx` source) |
+| `REPRODUCING.md` | Setup, tested environment, smoke tests, replays, full lab procedure, data description |
+| `CONTRIBUTIONS.md` | What each team member did, and the reused code and models |
+| `initial_scene_khang.json` | Starting object layout used to reset each lab task |
+| `P01_Checkpoint.pdf` | Same file as `docs/slides/midterm-checkpoint.pdf` (kept for an old link) |
 
 All Kotlin files are activities of one Android app. To build it, copy them into the `ImuStream` project and declare them in its manifest.
 
